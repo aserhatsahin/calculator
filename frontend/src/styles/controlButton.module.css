@@ -1,3 +1,4 @@
+/* The round pill button shared by the controls drawn over the sky. */
 .toggle {
   display: inline-flex;
   align-items: center;
@@ -24,7 +25,7 @@
   fill: currentColor;
 }
 
-/* On narrow screens only the icon shows; the text stays for screen readers. */
+/* On narrow screens the icon takes less space and the label remains accessible. */
 @media (max-width: 719px) {
   .toggle {
     padding: 4px 12px;

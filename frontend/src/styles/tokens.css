@@ -31,12 +31,6 @@
   --color-message: #f8eccd;
   --color-error: #a3261f;
 
-  /* Crystal */
-  --color-crystal-light: #7fd65a;
-  --color-crystal: #3c9a2c;
-  --color-crystal-dark: #1d5a17;
-  --color-crystal-glow: #eaffc9;
-
   /* Controls drawn over the sky */
   --color-control: rgb(16 22 70 / 0.72);
 
@@ -67,7 +61,6 @@
   --page-gutter: 16px;
 
   --duration-press: 60ms;
-  --duration-flash: 700ms;
 }
 
 /* Smaller keys and screen so the whole tablet fits a phone screen. */
@@ -80,7 +73,7 @@
   }
 }
 
-/* At night only the page around the scene darkens; the tablet stays lit. */
+/* The night scene has a darker page and header controls. */
 [data-theme='night'] {
   --color-page: #0b0f2a;
   --color-control: rgb(8 11 36 / 0.78);

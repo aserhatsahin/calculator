@@ -1,18 +1,15 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 import type { DisplayModel } from '../../calculator/displayModel';
 import styles from './Display.module.css';
 
-export interface DisplayProps extends DisplayModel {
-  /** Decoration shown at the right edge of the screen. */
-  ornament?: ReactNode;
-}
+export type DisplayProps = DisplayModel;
 
 /**
  * The calculator screen and the message strip below it. The screen shows the
  * expression line and the number; the strip shows errors and the busy state.
  * Screen readers hear each new result or error once.
  */
-export function Display({ expression, value, error, isBusy, ornament }: DisplayProps) {
+export function Display({ expression, value, error, isBusy }: DisplayProps) {
   // Long numbers shrink to fit instead of overflowing.
   const sizing = { '--value-length': Math.max(value.length, 1) } as CSSProperties;
 
@@ -33,7 +30,6 @@ export function Display({ expression, value, error, isBusy, ornament }: DisplayP
             </p>
           )}
         </div>
-        <div className={styles.ornament}>{ornament}</div>
       </div>
 
       {error === null ? (

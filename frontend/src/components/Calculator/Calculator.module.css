@@ -9,6 +9,7 @@
   --tablet-width: min(100vw - 2 * var(--page-gutter), var(--tablet-max-width));
   --tablet-frame-scale: calc(var(--tablet-width) / 1024);
 
+  position: relative;
   display: grid;
   gap: var(--space-3);
   width: var(--tablet-width);
@@ -21,4 +22,86 @@
   border-image-slice: 280 143 167 141 fill;
   border-image-repeat: stretch;
   filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.45));
+}
+
+[data-theme='night'] .calculator {
+  --color-key: #c7d5e7;
+  --color-key-edge: #8293ab;
+  --color-key-text: #142038;
+  --color-operator: #28395e;
+  --color-operator-edge: #131f3a;
+  --color-operator-text: #edf4fb;
+  --color-accent: #a32d47;
+  --color-accent-edge: #62182d;
+  --color-accent-text: #fff2f5;
+  --color-screen: #111b33;
+  --color-screen-text: #e4eefb;
+  --color-screen-muted: #b2c4dd;
+  --color-message: #dfebf5;
+  --color-error: #982439;
+}
+
+.rosettePosition {
+  position: absolute;
+  z-index: 1;
+  /* The rosette sits at y=128 in the frame, 152 pixels above the top border slice. */
+  top: calc(-152 * var(--tablet-frame-scale));
+  left: 50%;
+  width: calc(64 * var(--tablet-frame-scale));
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.rosetteTurn {
+  display: block;
+  animation: rosetteTurn 26s linear infinite;
+}
+
+.rosette {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.rosette[data-celebrate='true'] {
+  animation:
+    rosetteGlow 680ms ease-out,
+    rosetteBurst 680ms ease-in-out;
+}
+
+.calculator[data-motion-paused='true'] {
+  --rosette-growth: 1;
+  --rosette-spin: 0turn;
+}
+
+.calculator[data-motion-paused='true'] .rosetteTurn {
+  animation-play-state: paused;
+}
+
+@keyframes rosetteTurn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes rosetteBurst {
+  45% {
+    scale: var(--rosette-growth, 1.38);
+  }
+  to {
+    rotate: var(--rosette-spin, 1turn);
+  }
+}
+
+@keyframes rosetteGlow {
+  25% {
+    filter: brightness(1.45) drop-shadow(0 0 5px #ffd47d);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calculator {
+    --rosette-growth: 1;
+    --rosette-spin: 0turn;
+  }
 }

@@ -1,4 +1,4 @@
-import styles from './MotionToggle.module.css';
+import styles from '../../styles/controlButton.module.css';
 
 export interface MotionToggleProps {
   paused: boolean;

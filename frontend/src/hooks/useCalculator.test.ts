@@ -100,15 +100,14 @@ describe('useCalculator', () => {
     expect(result.current.display).toMatchObject({ value: '0', isBusy: false, error: null });
   });
 
-  it('counts successful calculations only', async () => {
+  it('shows an error when a calculation using the previous result fails', async () => {
     let answer: Promise<string> = Promise.resolve('5');
     const { api } = fakeApi(() => answer);
     const { result } = renderHook(() => useCalculator(api));
-    expect(result.current.successCount).toBe(0);
 
     pressAll(result.current.press, twoPlusThree);
     await waitFor(() => {
-      expect(result.current.successCount).toBe(1);
+      expect(result.current.display.value).toBe('5');
     });
 
     answer = Promise.reject(new ApiError('division_by_zero', 'cannot divide by zero', 422));
@@ -120,7 +119,6 @@ describe('useCalculator', () => {
     await waitFor(() => {
       expect(result.current.display.error).toBe("Can't divide by zero");
     });
-    expect(result.current.successCount).toBe(1);
   });
 
   it('keeps press stable across renders', () => {

@@ -13,7 +13,7 @@ A full-stack calculator. A Go REST microservice does the arithmetic. A React + T
 | ------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | ![Night scene showing 30](docs/screenshots/desktop-night.jpg) | ![Mobile layout showing 1,024](docs/screenshots/mobile-day.jpg) | ![Mobile layout showing a division-by-zero message](docs/screenshots/mobile-error.jpg) |
 
-**Contents:** [Requirements](#requirements) · [Quick start](#quick-start-docker) · [Running locally](#running-locally) · [API](#api) · [Tests and coverage](#tests-and-coverage) · [Project structure](#project-structure) · [Design decisions](#design-decisions-and-assumptions) · [Credits](#assets-and-credits) · [Time spent](#time-spent) · [Prompts](PROMPTS.md)
+**Contents:** [Requirements](#requirements) · [Quick start](#quick-start-docker) · [Running locally](#running-locally) · [API](#api) · [Tests and coverage](#tests-and-coverage) · [Project structure](#project-structure) · [Design decisions](#design-decisions-and-assumptions) · [Known limitations](#known-limitations) · [Credits](#assets-and-credits) · [Time spent](#time-spent) · [Prompts](PROMPTS.md)
 
 ## Requirements
 
@@ -211,6 +211,20 @@ docs/screenshots/      screenshots used in this README
 - **One deployable unit.** In Docker, the Go server also serves the built UI (`STATIC_DIR`). Unknown `/api/*` paths still get JSON 404s, while other paths fall back to `index.html`. In development, the two run separately behind the Vite proxy.
 - **Accessibility and motion.** The keypad is a labelled group of real buttons, and the display is a live region. The scene respects `prefers-reduced-motion` and can be paused. Sound and music are off by default.
 
+## Known limitations
+
+- **No operator precedence or parentheses.** Operators apply left to right, like a pocket calculator. Full expressions would need a parser and an `evaluate` endpoint.
+- **Display precision.**
+  - The display rounds results to 16 significant digits, and very large or small ones are shown in scientific notation. The full result from the API is kept for the next step.
+  - Typed numbers are limited to 16 digits.
+- **Fractional powers are approximate.** A power with a non-integer exponent, such as `2 ^ 0.5`, goes through float64 and keeps 15 significant digits. Every other operation is exact to 34 digits.
+- **Range.** Operands and results must stay within ±1.7976931348623157e308 (the float64 range). Values smaller than 1e-308 count as 0.
+- **English number format only.** The UI always groups thousands with commas and uses a point for decimals.
+- **Not production-hardened.**
+  - Request bodies are capped at 4 KiB, and the server sets read, write and idle timeouts.
+  - There is no authentication or rate limiting.
+  - TLS is expected to be terminated in front of the service.
+
 ## Assets and credits
 
 - The scene, tablet, cloud and mage illustrations were generated with ChatGPT for this project. The brass rosette was generated with OpenAI image generation, using the tablet artwork as a style reference.
@@ -220,6 +234,6 @@ docs/screenshots/      screenshots used in this README
 
 ## Time spent
 
-The assignment suggests 2–4 hours. The core came first: the backend, the frontend logic and the tests for both. The illustrated design, the scene and the audio are optional extras added on top, so they go beyond that estimate. The work was spread over several sessions because of AI usage limits.
+The core came first: the backend, the frontend logic and the tests for both. The illustrated design, the scene and the audio were added on top as optional extras. The gaps between commits are waits for the AI assistant's usage limit to reset.
 
 The prompts used are listed in [PROMPTS.md](PROMPTS.md).

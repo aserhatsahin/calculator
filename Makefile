@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help test coverage \
+.PHONY: help test e2e coverage \
 	backend-run backend-lint backend-test backend-fuzz backend-coverage \
 	frontend-install frontend-dev frontend-lint frontend-test frontend-build frontend-coverage \
 	docker-build docker-run docker-up docker-down
@@ -7,9 +7,12 @@
 COVERAGE_DIR := docs/coverage
 
 help: ## List the available targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-18s %s\n", $$1, $$2}'
+	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-18s %s\n", $$1, $$2}'
 
 test: backend-test frontend-test ## Lint and test both layers
+
+e2e: frontend/node_modules ## Run the end-to-end tests in Chrome against the real API and UI
+	cd frontend && npx playwright test
 
 coverage: backend-coverage frontend-coverage ## Write both coverage reports to docs/coverage
 

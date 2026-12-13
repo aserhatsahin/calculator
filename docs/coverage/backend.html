@@ -1,0 +1,1657 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>server: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/aserhatsahin/calculator/backend/cmd/server/healthcheck.go (95.2%)</option>
+				
+				<option value="file1">github.com/aserhatsahin/calculator/backend/cmd/server/main.go (60.9%)</option>
+				
+				<option value="file2">github.com/aserhatsahin/calculator/backend/cmd/server/server.go (88.0%)</option>
+				
+				<option value="file3">github.com/aserhatsahin/calculator/backend/cmd/server/wiring.go (100.0%)</option>
+				
+				<option value="file4">github.com/aserhatsahin/calculator/backend/internal/config/config.go (100.0%)</option>
+				
+				<option value="file5">github.com/aserhatsahin/calculator/backend/internal/dto/calculation.go (100.0%)</option>
+				
+				<option value="file6">github.com/aserhatsahin/calculator/backend/internal/dto/operation.go (100.0%)</option>
+				
+				<option value="file7">github.com/aserhatsahin/calculator/backend/internal/handler/calculate_handler.go (100.0%)</option>
+				
+				<option value="file8">github.com/aserhatsahin/calculator/backend/internal/handler/error_mapping.go (100.0%)</option>
+				
+				<option value="file9">github.com/aserhatsahin/calculator/backend/internal/handler/health_handler.go (100.0%)</option>
+				
+				<option value="file10">github.com/aserhatsahin/calculator/backend/internal/handler/operations_handler.go (100.0%)</option>
+				
+				<option value="file11">github.com/aserhatsahin/calculator/backend/internal/handler/request_decoder.go (98.0%)</option>
+				
+				<option value="file12">github.com/aserhatsahin/calculator/backend/internal/middleware/access_log.go (100.0%)</option>
+				
+				<option value="file13">github.com/aserhatsahin/calculator/backend/internal/middleware/chain.go (100.0%)</option>
+				
+				<option value="file14">github.com/aserhatsahin/calculator/backend/internal/middleware/cors.go (100.0%)</option>
+				
+				<option value="file15">github.com/aserhatsahin/calculator/backend/internal/middleware/recover.go (100.0%)</option>
+				
+				<option value="file16">github.com/aserhatsahin/calculator/backend/internal/middleware/request_id.go (100.0%)</option>
+				
+				<option value="file17">github.com/aserhatsahin/calculator/backend/internal/middleware/request_id_log_handler.go (100.0%)</option>
+				
+				<option value="file18">github.com/aserhatsahin/calculator/backend/internal/middleware/security_headers.go (100.0%)</option>
+				
+				<option value="file19">github.com/aserhatsahin/calculator/backend/internal/middleware/status_recorder.go (87.5%)</option>
+				
+				<option value="file20">github.com/aserhatsahin/calculator/backend/internal/problem/details.go (100.0%)</option>
+				
+				<option value="file21">github.com/aserhatsahin/calculator/backend/internal/response/json.go (100.0%)</option>
+				
+				<option value="file22">github.com/aserhatsahin/calculator/backend/internal/response/problem.go (100.0%)</option>
+				
+				<option value="file23">github.com/aserhatsahin/calculator/backend/internal/router/method_guard.go (100.0%)</option>
+				
+				<option value="file24">github.com/aserhatsahin/calculator/backend/internal/router/not_found.go (100.0%)</option>
+				
+				<option value="file25">github.com/aserhatsahin/calculator/backend/internal/router/router.go (100.0%)</option>
+				
+				<option value="file26">github.com/aserhatsahin/calculator/backend/internal/service/arithmetic.go (100.0%)</option>
+				
+				<option value="file27">github.com/aserhatsahin/calculator/backend/internal/service/bigfloat.go (75.0%)</option>
+				
+				<option value="file28">github.com/aserhatsahin/calculator/backend/internal/service/calculator.go (100.0%)</option>
+				
+				<option value="file29">github.com/aserhatsahin/calculator/backend/internal/service/catalog.go (100.0%)</option>
+				
+				<option value="file30">github.com/aserhatsahin/calculator/backend/internal/service/limits.go (100.0%)</option>
+				
+				<option value="file31">github.com/aserhatsahin/calculator/backend/internal/service/power.go (97.7%)</option>
+				
+				<option value="file32">github.com/aserhatsahin/calculator/backend/internal/service/precision.go (91.7%)</option>
+				
+				<option value="file33">github.com/aserhatsahin/calculator/backend/internal/service/sqrt.go (100.0%)</option>
+				
+				<option value="file34">github.com/aserhatsahin/calculator/backend/internal/static/cache_control.go (100.0%)</option>
+				
+				<option value="file35">github.com/aserhatsahin/calculator/backend/internal/static/spa.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package main
+
+import (
+        "context"
+        "fmt"
+        "net/http"
+        "time"
+
+        "github.com/aserhatsahin/calculator/backend/internal/config"
+)
+
+// healthcheckTimeout bounds one check, well inside Docker's own timeout.
+const healthcheckTimeout = 3 * time.Second
+
+// healthcheck asks the server listening on PORT for /healthz and fails
+// unless it answers 200. The container image has no shell or curl, so its
+// HEALTHCHECK runs the binary itself.
+func healthcheck(ctx context.Context, getenv func(string) string) error {
+        <span class="cov8" title="1">cfg, err := config.Load(getenv)
+        if err != nil </span>{
+                <span class="cov8" title="1">return err
+</span>        }
+        <span class="cov8" title="1">ctx, cancel := context.WithTimeout(ctx, healthcheckTimeout)
+        defer cancel()
+</span>
+        <span class="cov8" title="1">url := "http://127.0.0.1" + cfg.Addr() + "/healthz"
+        req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+        if err != nil </span>{
+                <span class="cov0" title="0">return fmt.Errorf("healthcheck: %w", err)
+</span>        }
+        <span class="cov8" title="1">resp, err := http.DefaultClient.Do(req)
+        if err != nil </span>{
+                <span class="cov8" title="1">return fmt.Errorf("healthcheck: %w", err)
+</span>        }
+        <span class="cov8" title="1">defer resp.Body.Close()
+        if resp.StatusCode != http.StatusOK </span>{
+                <span class="cov8" title="1">return fmt.Errorf("healthcheck: %s answered %d", url, resp.StatusCode)
+</span>        }
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">// Command server runs the calculator REST API. "server healthcheck" instead
+// checks that a running server is healthy, for container health checks.
+package main
+
+import (
+        "context"
+        "errors"
+        "fmt"
+        "io"
+        "os"
+        "os/signal"
+        "syscall"
+
+        "github.com/aserhatsahin/calculator/backend/internal/config"
+)
+
+func main() {
+        <span class="cov0" title="0">ctx := context.Background()
+        var err error
+        switch args := os.Args[1:]; </span>{
+        case len(args) == 0:
+                <span class="cov0" title="0">err = run(ctx, os.Getenv, os.Stdout)</span>
+        case len(args) == 1 &amp;&amp; args[0] == "healthcheck":
+                <span class="cov0" title="0">err = healthcheck(ctx, os.Getenv)</span>
+        default:
+                <span class="cov0" title="0">err = errors.New("usage: server [healthcheck]")</span>
+        }
+        <span class="cov0" title="0">if err != nil </span>{
+                <span class="cov0" title="0">fmt.Fprintln(os.Stderr, err)
+                os.Exit(1)
+</span>        }
+}
+
+// run loads the configuration, builds the application and serves it until
+// ctx is cancelled or the process receives SIGINT or SIGTERM.
+func run(ctx context.Context, getenv func(string) string, logOutput io.Writer) error {
+        <span class="cov8" title="1">ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
+        defer stop()
+</span>
+        <span class="cov8" title="1">cfg, err := config.Load(getenv)
+        if err != nil </span>{
+                <span class="cov8" title="1">return err
+</span>        }
+        <span class="cov8" title="1">logger := newLogger(logOutput, cfg)
+        h, err := newHandler(cfg, logger)
+        if err != nil </span>{
+                <span class="cov8" title="1">return err
+</span>        }
+        <span class="cov8" title="1">return serve(ctx, cfg, h, logger)</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package main
+
+import (
+        "context"
+        "errors"
+        "fmt"
+        "log/slog"
+        "net"
+        "net/http"
+        "time"
+
+        "github.com/aserhatsahin/calculator/backend/internal/config"
+)
+
+// serve runs an HTTP server for h until ctx is done, then shuts it down
+// gracefully: in-flight requests may finish within cfg.ShutdownTimeout.
+func serve(ctx context.Context, cfg config.Config, h http.Handler, logger *slog.Logger) error {
+        <span class="cov8" title="1">server := &amp;http.Server{
+                Handler:           h,
+                ReadHeaderTimeout: 5 * time.Second,
+                ReadTimeout:       10 * time.Second,
+                WriteTimeout:      10 * time.Second,
+                IdleTimeout:       60 * time.Second,
+                ErrorLog:          slog.NewLogLogger(logger.Handler(), slog.LevelWarn),
+</span>        }
+
+        <span class="cov8" title="1">listener, err := net.Listen("tcp", cfg.Addr())
+        if err != nil </span>{
+                <span class="cov8" title="1">return fmt.Errorf("listen on %s: %w", cfg.Addr(), err)
+</span>        }
+        <span class="cov8" title="1">logger.Info("server started", "addr", listener.Addr().String())
+</span>
+        <span class="cov8" title="1">serveErr := make(chan error, 1)
+        go func() </span>{ <span class="cov8" title="1">serveErr &lt;- server.Serve(listener) }</span>()
+
+        <span class="cov8" title="1">select </span>{
+        case err := &lt;-serveErr:
+                <span class="cov0" title="0">return fmt.Errorf("serve: %w", err)</span>
+        case &lt;-ctx.Done():<span class="cov8" title="1"></span>
+        }
+
+        <span class="cov8" title="1">logger.Info("shutting down", "timeout", cfg.ShutdownTimeout.String())
+        shutdownCtx, cancel := context.WithTimeout(context.Background(), cfg.ShutdownTimeout)
+        defer cancel()
+        if err := server.Shutdown(shutdownCtx); err != nil </span>{
+                <span class="cov0" title="0">return fmt.Errorf("shutdown: %w", err)
+</span>        }
+        <span class="cov8" title="1">if err := &lt;-serveErr; !errors.Is(err, http.ErrServerClosed) </span>{
+                <span class="cov0" title="0">return fmt.Errorf("serve: %w", err)
+</span>        }
+        <span class="cov8" title="1">logger.Info("server stopped")
+        return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package main
+
+import (
+        "io"
+        "log/slog"
+        "net/http"
+        "os"
+
+        "github.com/aserhatsahin/calculator/backend/internal/config"
+        "github.com/aserhatsahin/calculator/backend/internal/handler"
+        "github.com/aserhatsahin/calculator/backend/internal/middleware"
+        "github.com/aserhatsahin/calculator/backend/internal/router"
+        "github.com/aserhatsahin/calculator/backend/internal/service"
+        "github.com/aserhatsahin/calculator/backend/internal/static"
+)
+
+// newLogger returns a JSON logger whose request-scoped records carry the
+// request ID.
+func newLogger(output io.Writer, cfg config.Config) *slog.Logger {
+        <span class="cov8" title="1">jsonHandler := slog.NewJSONHandler(output, &amp;slog.HandlerOptions{Level: cfg.LogLevel})
+        return slog.New(middleware.NewRequestIDLogHandler(jsonHandler))
+</span>}
+
+// newHandler builds the application: service → handlers → router, wrapped
+// in the middleware, plus the frontend files when cfg.StaticDir is set. This
+// is the only place the layers are wired together.
+func newHandler(cfg config.Config, logger *slog.Logger) (http.Handler, error) {
+        <span class="cov8" title="1">calculator := service.NewCalculator()
+</span>
+        <span class="cov8" title="1">handlers := router.Handlers{
+                Health:     handler.NewHealthHandler(),
+                Operations: handler.NewOperationsHandler(calculator),
+                Calculate:  handler.NewCalculateHandler(calculator, logger),
+</span>        }
+        <span class="cov8" title="1">if cfg.StaticDir != "" </span>{
+                <span class="cov8" title="1">spa, err := static.NewSPA(os.DirFS(cfg.StaticDir))
+                if err != nil </span>{
+                        <span class="cov8" title="1">return nil, err
+</span>                }
+                <span class="cov8" title="1">handlers.Static = spa</span>
+        }
+
+        <span class="cov8" title="1">return middleware.Chain(router.New(handlers),
+                middleware.RequestID,
+                middleware.AccessLog(logger),
+                middleware.Recover(logger),
+                middleware.SecurityHeaders,
+                middleware.CORS(cfg.AllowedOrigins),
+        ), nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">// Package config reads the service configuration from environment variables.
+package config
+
+import (
+        "errors"
+        "fmt"
+        "log/slog"
+        "net/url"
+        "strconv"
+        "strings"
+        "time"
+)
+
+// Config is the service configuration. Every field has a working default.
+type Config struct {
+        // Port is the TCP port to listen on (PORT, default 8080; 0 picks a free one).
+        Port int
+        // AllowedOrigins enables CORS for these origins (CORS_ALLOWED_ORIGINS,
+        // comma-separated, "*" for any). Empty means same-origin only.
+        AllowedOrigins []string
+        // LogLevel is debug, info, warn or error (LOG_LEVEL, default info).
+        LogLevel slog.Level
+        // ShutdownTimeout bounds the graceful shutdown (SHUTDOWN_TIMEOUT, default 10s).
+        ShutdownTimeout time.Duration
+        // StaticDir is a directory of frontend files to serve next to the API
+        // (STATIC_DIR). Empty means API only.
+        StaticDir string
+}
+
+// Addr is the listen address for the configured port.
+func (c Config) Addr() string {
+        <span class="cov8" title="1">return ":" + strconv.Itoa(c.Port)
+</span>}
+
+// Load reads the configuration through getenv (os.Getenv in production) and
+// reports every invalid value at once.
+func Load(getenv func(string) string) (Config, error) {
+        <span class="cov8" title="1">cfg := Config{Port: 8080, LogLevel: slog.LevelInfo, ShutdownTimeout: 10 * time.Second}
+        var errs []error
+</span>
+        <span class="cov8" title="1">if v := getenv("PORT"); v != "" </span>{
+                <span class="cov8" title="1">port, err := strconv.Atoi(v)
+                if err != nil || port &lt; 0 || port &gt; 65535 </span>{
+                        <span class="cov8" title="1">errs = append(errs, fmt.Errorf("PORT must be a number from 0 to 65535, got %q", v))
+</span>                }
+                <span class="cov8" title="1">cfg.Port = port</span>
+        }
+
+        <span class="cov8" title="1">for _, origin := range strings.Split(getenv("CORS_ALLOWED_ORIGINS"), ",") </span>{
+                <span class="cov8" title="1">origin = strings.TrimSpace(origin)
+                if origin == "" </span>{
+                        <span class="cov8" title="1">continue</span>
+                }
+                <span class="cov8" title="1">if !isValidOrigin(origin) </span>{
+                        <span class="cov8" title="1">errs = append(errs, fmt.Errorf("CORS_ALLOWED_ORIGINS: %q is not an origin like https://example.com or *", origin))
+</span>                }
+                <span class="cov8" title="1">cfg.AllowedOrigins = append(cfg.AllowedOrigins, origin)</span>
+        }
+
+        <span class="cov8" title="1">if v := getenv("LOG_LEVEL"); v != "" </span>{
+                <span class="cov8" title="1">if err := cfg.LogLevel.UnmarshalText([]byte(v)); err != nil </span>{
+                        <span class="cov8" title="1">errs = append(errs, fmt.Errorf("LOG_LEVEL must be debug, info, warn or error, got %q", v))
+</span>                }
+        }
+
+        <span class="cov8" title="1">if v := getenv("SHUTDOWN_TIMEOUT"); v != "" </span>{
+                <span class="cov8" title="1">timeout, err := time.ParseDuration(v)
+                if err != nil || timeout &lt;= 0 </span>{
+                        <span class="cov8" title="1">errs = append(errs, fmt.Errorf("SHUTDOWN_TIMEOUT must be a positive duration such as 10s, got %q", v))
+</span>                }
+                <span class="cov8" title="1">cfg.ShutdownTimeout = timeout</span>
+        }
+
+        <span class="cov8" title="1">cfg.StaticDir = strings.TrimSpace(getenv("STATIC_DIR"))
+</span>
+        <span class="cov8" title="1">if err := errors.Join(errs...); err != nil </span>{
+                <span class="cov8" title="1">return Config{}, fmt.Errorf("invalid configuration:\n%w", err)
+</span>        }
+        <span class="cov8" title="1">return cfg, nil</span>
+}
+
+// isValidOrigin accepts "*" or a bare scheme://host[:port].
+func isValidOrigin(origin string) bool {
+        <span class="cov8" title="1">if origin == "*" </span>{
+                <span class="cov8" title="1">return true
+</span>        }
+        <span class="cov8" title="1">u, err := url.Parse(origin)
+        return err == nil &amp;&amp; (u.Scheme == "http" || u.Scheme == "https") &amp;&amp; u.Host != "" &amp;&amp;
+                u.Path == "" &amp;&amp; u.RawQuery == "" &amp;&amp; u.Fragment == "" &amp;&amp; u.User == nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">// Package dto defines the JSON bodies the API reads and writes.
+package dto
+
+import (
+        "encoding/json"
+
+        "github.com/shopspring/decimal"
+)
+
+// CalculateRequest is the body of POST /api/v1/operations/{name}.
+type CalculateRequest struct {
+        // Operands is a pointer so that a missing field and null can be told
+        // apart from an empty array. Each operand stays raw until it is checked
+        // to be a JSON number.
+        Operands *[]json.RawMessage `json:"operands"`
+}
+
+// CalculateResponse is the result of a calculation. Numbers are written as
+// JSON number literals, digit for digit.
+type CalculateResponse struct {
+        Operation string        `json:"operation"`
+        Operands  []json.Number `json:"operands"`
+        Result    json.Number   `json:"result"`
+}
+
+// NewCalculateResponse builds the response for a finished calculation.
+func NewCalculateResponse(operation string, operands []decimal.Decimal, result decimal.Decimal) CalculateResponse {
+        <span class="cov8" title="1">numbers := make([]json.Number, len(operands))
+        for i, operand := range operands </span>{
+                <span class="cov8" title="1">numbers[i] = json.Number(operand.String())
+</span>        }
+        <span class="cov8" title="1">return CalculateResponse{
+                Operation: operation,
+                Operands:  numbers,
+                Result:    json.Number(result.String()),
+</span>        }
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package dto
+
+import "github.com/aserhatsahin/calculator/backend/internal/service"
+
+// OperationResponse describes one operation in GET /api/v1/operations.
+type OperationResponse struct {
+        Name        string `json:"name"`
+        Symbol      string `json:"symbol"`
+        Arity       int    `json:"arity"`
+        Description string `json:"description"`
+}
+
+// OperationListResponse is the body of GET /api/v1/operations.
+type OperationListResponse struct {
+        Operations []OperationResponse `json:"operations"`
+}
+
+// NewOperationListResponse converts the service's operations to their
+// JSON form, keeping their order.
+func NewOperationListResponse(operations []service.Operation) OperationListResponse {
+        <span class="cov8" title="1">list := make([]OperationResponse, len(operations))
+        for i, op := range operations </span>{
+                <span class="cov8" title="1">list[i] = OperationResponse{
+                        Name:        op.Name,
+                        Symbol:      op.Symbol,
+                        Arity:       op.Arity,
+                        Description: op.Description,
+</span>                }
+        }
+        <span class="cov8" title="1">return OperationListResponse{Operations: list}</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package handler
+
+import (
+        "log/slog"
+        "net/http"
+
+        "github.com/aserhatsahin/calculator/backend/internal/dto"
+        "github.com/aserhatsahin/calculator/backend/internal/problem"
+        "github.com/aserhatsahin/calculator/backend/internal/response"
+)
+
+// CalculateHandler answers POST /api/v1/operations/{name}: it runs the named
+// operation on the operands in the request body.
+type CalculateHandler struct {
+        calculator CalculatorService
+        known      map[string]bool
+        logger     *slog.Logger
+}
+
+// NewCalculateHandler returns a CalculateHandler backed by calculator.
+// Unexpected service errors are logged to logger.
+func NewCalculateHandler(calculator CalculatorService, logger *slog.Logger) *CalculateHandler {
+        <span class="cov8" title="1">known := make(map[string]bool)
+        for _, op := range calculator.Operations() </span>{
+                <span class="cov8" title="1">known[op.Name] = true
+</span>        }
+        <span class="cov8" title="1">return &amp;CalculateHandler{calculator: calculator, known: known, logger: logger}</span>
+}
+
+func (h *CalculateHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+        <span class="cov8" title="1">name := r.PathValue("name")
+        if !h.known[name] </span>{
+                // Checked before the body, so a wrong URL is reported as such.
+                <span class="cov8" title="1">response.Problem(w, r, problem.New(http.StatusNotFound, problem.CodeUnknownOperation,
+                        "there is no operation named "+name))
+                return
+</span>        }
+
+        <span class="cov8" title="1">operands, p := decodeOperands(w, r)
+        if p != nil </span>{
+                <span class="cov8" title="1">response.Problem(w, r, *p)
+                return
+</span>        }
+
+        <span class="cov8" title="1">result, err := h.calculator.Calculate(name, operands)
+        if err != nil </span>{
+                <span class="cov8" title="1">p := problemFromServiceError(err)
+                if p.Status &gt;= http.StatusInternalServerError </span>{
+                        <span class="cov8" title="1">h.logger.ErrorContext(r.Context(), "calculation failed", "operation", name, "error", err)
+</span>                }
+                <span class="cov8" title="1">response.Problem(w, r, p)
+                return</span>
+        }
+
+        <span class="cov8" title="1">response.JSON(w, http.StatusOK, dto.NewCalculateResponse(name, operands, result))</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package handler
+
+import (
+        "errors"
+        "net/http"
+
+        "github.com/aserhatsahin/calculator/backend/internal/problem"
+        "github.com/aserhatsahin/calculator/backend/internal/service"
+)
+
+var serviceErrorProblems = []struct {
+        err    error
+        status int
+        code   string
+}{
+        {service.ErrUnknownOperation, http.StatusNotFound, problem.CodeUnknownOperation},
+        {service.ErrOperandCount, http.StatusBadRequest, problem.CodeWrongOperandCount},
+        {service.ErrOperandOutOfRange, http.StatusBadRequest, problem.CodeOperandOutOfRange},
+        {service.ErrDivisionByZero, http.StatusUnprocessableEntity, problem.CodeDivisionByZero},
+        {service.ErrNotRealNumber, http.StatusUnprocessableEntity, problem.CodeNotRealNumber},
+        {service.ErrResultOutOfRange, http.StatusUnprocessableEntity, problem.CodeResultOutOfRange},
+}
+
+// problemFromServiceError maps a service error to problem details. The
+// service's error messages are written for API clients, so they become the
+// detail. Any other error is a 500 whose detail reveals nothing internal.
+func problemFromServiceError(err error) problem.Details {
+        <span class="cov8" title="1">for _, m := range serviceErrorProblems </span>{
+                <span class="cov8" title="1">if errors.Is(err, m.err) </span>{
+                        <span class="cov8" title="1">return problem.New(m.status, m.code, err.Error())
+</span>                }
+        }
+        <span class="cov8" title="1">return problem.New(http.StatusInternalServerError, problem.CodeInternal,
+                "the server could not complete the calculation")</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package handler
+
+import (
+        "net/http"
+
+        "github.com/aserhatsahin/calculator/backend/internal/dto"
+        "github.com/aserhatsahin/calculator/backend/internal/response"
+)
+
+// HealthHandler answers GET /healthz: the process is up and serving.
+type HealthHandler struct{}
+
+// NewHealthHandler returns a HealthHandler.
+func NewHealthHandler() *HealthHandler {
+        <span class="cov8" title="1">return &amp;HealthHandler{}
+</span>}
+
+func (h *HealthHandler) ServeHTTP(w http.ResponseWriter, _ *http.Request) {
+        <span class="cov8" title="1">response.JSON(w, http.StatusOK, dto.HealthResponse{Status: "ok"})
+</span>}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package handler
+
+import (
+        "net/http"
+
+        "github.com/aserhatsahin/calculator/backend/internal/dto"
+        "github.com/aserhatsahin/calculator/backend/internal/response"
+)
+
+// OperationsHandler answers GET /api/v1/operations with the operations the
+// service offers, so clients do not have to hard-code them.
+type OperationsHandler struct {
+        calculator CalculatorService
+}
+
+// NewOperationsHandler returns an OperationsHandler backed by calculator.
+func NewOperationsHandler(calculator CalculatorService) *OperationsHandler {
+        <span class="cov8" title="1">return &amp;OperationsHandler{calculator: calculator}
+</span>}
+
+func (h *OperationsHandler) ServeHTTP(w http.ResponseWriter, _ *http.Request) {
+        <span class="cov8" title="1">response.JSON(w, http.StatusOK, dto.NewOperationListResponse(h.calculator.Operations()))
+</span>}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package handler
+
+import (
+        "bytes"
+        "encoding/json"
+        "errors"
+        "fmt"
+        "io"
+        "mime"
+        "net/http"
+        "strings"
+
+        "github.com/aserhatsahin/calculator/backend/internal/dto"
+        "github.com/aserhatsahin/calculator/backend/internal/problem"
+        "github.com/shopspring/decimal"
+)
+
+// maxBodyBytes caps request bodies. Two operands need far less; the cap
+// stops a single request from holding an arbitrary amount of memory.
+const maxBodyBytes = 4 &lt;&lt; 10
+
+// decodeOperands reads a dto.CalculateRequest strictly: JSON content type,
+// a single object, no unknown fields, and every operand a JSON number.
+func decodeOperands(w http.ResponseWriter, r *http.Request) ([]decimal.Decimal, *problem.Details) {
+        <span class="cov8" title="1">if p := checkContentType(r); p != nil </span>{
+                <span class="cov8" title="1">return nil, p
+</span>        }
+
+        <span class="cov8" title="1">decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxBodyBytes))
+        decoder.DisallowUnknownFields()
+</span>
+        <span class="cov8" title="1">var req dto.CalculateRequest
+        if err := decoder.Decode(&amp;req); err != nil </span>{
+                <span class="cov8" title="1">return nil, problemFromDecodeError(err)
+</span>        }
+        <span class="cov8" title="1">if _, err := decoder.Token(); !errors.Is(err, io.EOF) </span>{
+                <span class="cov8" title="1">return nil, problemFromTrailingData(err)
+</span>        }
+        <span class="cov8" title="1">if req.Operands == nil </span>{
+                <span class="cov8" title="1">return nil, newProblem(http.StatusBadRequest, problem.CodeMissingOperands, `the "operands" field is required`)
+</span>        }
+
+        <span class="cov8" title="1">operands := make([]decimal.Decimal, len(*req.Operands))
+        for i, raw := range *req.Operands </span>{
+                <span class="cov8" title="1">operand, err := parseOperand(raw)
+                if err != nil </span>{
+                        <span class="cov8" title="1">return nil, newProblem(http.StatusBadRequest, problem.CodeInvalidOperand, fmt.Sprintf("operand %d %v", i+1, err))
+</span>                }
+                <span class="cov8" title="1">operands[i] = operand</span>
+        }
+        <span class="cov8" title="1">return operands, nil</span>
+}
+
+func checkContentType(r *http.Request) *problem.Details {
+        <span class="cov8" title="1">mediaType, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
+        if err != nil || mediaType != "application/json" </span>{
+                <span class="cov8" title="1">return newProblem(http.StatusUnsupportedMediaType, problem.CodeUnsupportedMediaType,
+                        "the Content-Type must be application/json")
+</span>        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+// parseOperand accepts JSON numbers only: a string such as "5" is rejected
+// instead of converted, so a client bug shows up as an error.
+func parseOperand(raw json.RawMessage) (decimal.Decimal, error) {
+        <span class="cov8" title="1">value := bytes.TrimSpace(raw)
+        if len(value) == 0 || !(value[0] == '-' || (value[0] &gt;= '0' &amp;&amp; value[0] &lt;= '9')) </span>{
+                <span class="cov8" title="1">return decimal.Zero, errors.New("must be a number")
+</span>        }
+        <span class="cov8" title="1">operand, err := decimal.NewFromString(string(value))
+        if err != nil </span>{
+                <span class="cov8" title="1">return decimal.Zero, errors.New("is too large or too small to represent")
+</span>        }
+        <span class="cov8" title="1">return operand, nil</span>
+}
+
+func problemFromDecodeError(err error) *problem.Details {
+        <span class="cov8" title="1">if p := problemFromBodyLimit(err); p != nil </span>{
+                <span class="cov8" title="1">return p
+</span>        }
+
+        <span class="cov8" title="1">var typeErr *json.UnmarshalTypeError
+        switch </span>{
+        case errors.Is(err, io.EOF):
+                <span class="cov8" title="1">return newProblem(http.StatusBadRequest, problem.CodeEmptyBody, "the request body is empty")</span>
+        case errors.As(err, &amp;typeErr) &amp;&amp; typeErr.Field == "operands":
+                <span class="cov8" title="1">return newProblem(http.StatusBadRequest, problem.CodeInvalidJSON, `"operands" must be an array of numbers`)</span>
+        case strings.HasPrefix(err.Error(), "json: unknown field "):
+                <span class="cov8" title="1">field := strings.TrimPrefix(err.Error(), "json: unknown field ")
+                return newProblem(http.StatusBadRequest, problem.CodeUnknownField, "unknown field "+field)</span>
+        default:
+                <span class="cov8" title="1">return newProblem(http.StatusBadRequest, problem.CodeInvalidJSON, "the request body must be a valid JSON object")</span>
+        }
+}
+
+func problemFromTrailingData(err error) *problem.Details {
+        <span class="cov8" title="1">if p := problemFromBodyLimit(err); p != nil </span>{
+                <span class="cov0" title="0">return p
+</span>        }
+        <span class="cov8" title="1">return newProblem(http.StatusBadRequest, problem.CodeInvalidJSON, "the request body must contain a single JSON object")</span>
+}
+
+func problemFromBodyLimit(err error) *problem.Details {
+        <span class="cov8" title="1">var tooLarge *http.MaxBytesError
+        if errors.As(err, &amp;tooLarge) </span>{
+                <span class="cov8" title="1">return newProblem(http.StatusRequestEntityTooLarge, problem.CodeBodyTooLarge,
+                        fmt.Sprintf("the request body must not exceed %d bytes", maxBodyBytes))
+</span>        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+func newProblem(status int, code, detail string) *problem.Details {
+        <span class="cov8" title="1">p := problem.New(status, code, detail)
+        return &amp;p
+</span>}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package middleware
+
+import (
+        "log/slog"
+        "net/http"
+        "time"
+)
+
+// AccessLog logs one line per request: method, path, status and duration.
+// Server errors are logged at error level.
+func AccessLog(logger *slog.Logger) Middleware {
+        <span class="cov8" title="1">return func(next http.Handler) http.Handler </span>{
+                <span class="cov8" title="1">return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) </span>{
+                        <span class="cov8" title="1">start := time.Now()
+                        rec := &amp;statusRecorder{ResponseWriter: w}
+                        next.ServeHTTP(rec, r)
+</span>
+                        <span class="cov8" title="1">level := slog.LevelInfo
+                        if rec.status &gt;= http.StatusInternalServerError </span>{
+                                <span class="cov8" title="1">level = slog.LevelError
+</span>                        }
+                        <span class="cov8" title="1">logger.LogAttrs(r.Context(), level, "request",
+                                slog.String("method", r.Method),
+                                slog.String("path", r.URL.Path),
+                                slog.Int("status", rec.status),
+                                slog.Float64("duration_ms", float64(time.Since(start).Microseconds())/1000),
+                        )</span>
+                })
+        }
+}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">// Package middleware provides HTTP middleware for cross-cutting concerns:
+// request IDs, access logs, panic recovery, security headers and CORS.
+package middleware
+
+import (
+        "net/http"
+        "slices"
+)
+
+// Middleware wraps a handler with extra behaviour.
+type Middleware func(http.Handler) http.Handler
+
+// Chain wraps h in the middlewares; the first one is the outermost.
+func Chain(h http.Handler, middlewares ...Middleware) http.Handler {
+        <span class="cov8" title="1">for _, m := range slices.Backward(middlewares) </span>{
+                <span class="cov8" title="1">h = m(h)
+</span>        }
+        <span class="cov8" title="1">return h</span>
+}
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package middleware
+
+import (
+        "net/http"
+        "slices"
+)
+
+// CORS lets browsers call the API from the allowed origins; "*" allows any
+// origin. With no origins it adds nothing, which is right when the frontend
+// is served from the same origin as the API.
+func CORS(allowedOrigins []string) Middleware {
+        <span class="cov8" title="1">allowAny := slices.Contains(allowedOrigins, "*")
+        return func(next http.Handler) http.Handler </span>{
+                <span class="cov8" title="1">if len(allowedOrigins) == 0 </span>{
+                        <span class="cov8" title="1">return next
+</span>                }
+                <span class="cov8" title="1">return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) </span>{
+                        <span class="cov8" title="1">origin := r.Header.Get("Origin")
+                        if origin == "" || !(allowAny || slices.Contains(allowedOrigins, origin)) </span>{
+                                <span class="cov8" title="1">next.ServeHTTP(w, r)
+                                return
+</span>                        }
+
+                        <span class="cov8" title="1">h := w.Header()
+                        h.Add("Vary", "Origin")
+                        h.Set("Access-Control-Allow-Origin", origin)
+                        h.Set("Access-Control-Expose-Headers", RequestIDHeader)
+</span>
+                        <span class="cov8" title="1">if isPreflight(r) </span>{
+                                <span class="cov8" title="1">h.Set("Access-Control-Allow-Methods", "GET, POST")
+                                h.Set("Access-Control-Allow-Headers", "Content-Type, "+RequestIDHeader)
+                                h.Set("Access-Control-Max-Age", "600")
+                                w.WriteHeader(http.StatusNoContent)
+                                return
+</span>                        }
+                        <span class="cov8" title="1">next.ServeHTTP(w, r)</span>
+                })
+        }
+}
+
+func isPreflight(r *http.Request) bool {
+        <span class="cov8" title="1">return r.Method == http.MethodOptions &amp;&amp; r.Header.Get("Access-Control-Request-Method") != ""
+</span>}
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package middleware
+
+import (
+        "log/slog"
+        "net/http"
+        "runtime/debug"
+
+        "github.com/aserhatsahin/calculator/backend/internal/problem"
+        "github.com/aserhatsahin/calculator/backend/internal/response"
+)
+
+// Recover turns a panic in a handler into a logged error and, if nothing was
+// written yet, a 500 problem, so one bad request cannot crash the server.
+func Recover(logger *slog.Logger) Middleware {
+        <span class="cov8" title="1">return func(next http.Handler) http.Handler </span>{
+                <span class="cov8" title="1">return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) </span>{
+                        <span class="cov8" title="1">rec := &amp;statusRecorder{ResponseWriter: w}
+                        defer func() </span>{
+                                <span class="cov8" title="1">v := recover()
+                                if v == nil </span>{
+                                        <span class="cov8" title="1">return
+</span>                                }
+                                <span class="cov8" title="1">if v == http.ErrAbortHandler </span>{
+                                        <span class="cov8" title="1">panic(v)</span> // net/http's own signal to abort the response
+                                }
+                                <span class="cov8" title="1">logger.ErrorContext(r.Context(), "panic", "value", v, "stack", string(debug.Stack()))
+                                if !rec.written() </span>{
+                                        <span class="cov8" title="1">response.Problem(rec, r, problem.New(http.StatusInternalServerError, problem.CodeInternal,
+                                                "the server hit an unexpected error"))
+</span>                                }
+                        }()
+                        <span class="cov8" title="1">next.ServeHTTP(rec, r)</span>
+                })
+        }
+}
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package middleware
+
+import (
+        "context"
+        "crypto/rand"
+        "encoding/hex"
+        "net/http"
+        "regexp"
+)
+
+// RequestIDHeader carries the request ID in requests and responses.
+const RequestIDHeader = "X-Request-ID"
+
+type requestIDKey struct{}
+
+var validRequestID = regexp.MustCompile(`^[A-Za-z0-9._-]{1,64}$`)
+
+// RequestID gives every request an ID: a well-formed incoming X-Request-ID
+// is kept, otherwise a new one is generated. The ID is stored in the request
+// context and echoed in the response.
+func RequestID(next http.Handler) http.Handler {
+        <span class="cov8" title="1">return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) </span>{
+                <span class="cov8" title="1">id := r.Header.Get(RequestIDHeader)
+                if !validRequestID.MatchString(id) </span>{
+                        <span class="cov8" title="1">id = newRequestID()
+</span>                }
+                <span class="cov8" title="1">w.Header().Set(RequestIDHeader, id)
+                ctx := context.WithValue(r.Context(), requestIDKey{}, id)
+                next.ServeHTTP(w, r.WithContext(ctx))</span>
+        })
+}
+
+// RequestIDFromContext returns the ID that RequestID stored, or "".
+func RequestIDFromContext(ctx context.Context) string {
+        <span class="cov8" title="1">id, _ := ctx.Value(requestIDKey{}).(string)
+        return id
+</span>}
+
+func newRequestID() string {
+        <span class="cov8" title="1">b := make([]byte, 8)
+        _, _ = rand.Read(b) // crypto/rand.Read never fails
+        return hex.EncodeToString(b)
+</span>}
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package middleware
+
+import (
+        "context"
+        "log/slog"
+)
+
+// requestIDLogHandler adds the request ID from the context to every log
+// record, so all the logs of one request can be found together.
+type requestIDLogHandler struct {
+        slog.Handler
+}
+
+// NewRequestIDLogHandler wraps next so that records logged with a request
+// context carry a request_id attribute.
+func NewRequestIDLogHandler(next slog.Handler) slog.Handler {
+        <span class="cov8" title="1">return requestIDLogHandler{next}
+</span>}
+
+func (h requestIDLogHandler) Handle(ctx context.Context, record slog.Record) error {
+        <span class="cov8" title="1">if id := RequestIDFromContext(ctx); id != "" </span>{
+                <span class="cov8" title="1">record.AddAttrs(slog.String("request_id", id))
+</span>        }
+        <span class="cov8" title="1">return h.Handler.Handle(ctx, record)</span>
+}
+
+func (h requestIDLogHandler) WithAttrs(attrs []slog.Attr) slog.Handler {
+        <span class="cov8" title="1">return requestIDLogHandler{h.Handler.WithAttrs(attrs)}
+</span>}
+
+func (h requestIDLogHandler) WithGroup(name string) slog.Handler {
+        <span class="cov8" title="1">return requestIDLogHandler{h.Handler.WithGroup(name)}
+</span>}
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package middleware
+
+import "net/http"
+
+// SecurityHeaders sets headers that are safe for every API response.
+func SecurityHeaders(next http.Handler) http.Handler {
+        <span class="cov8" title="1">return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) </span>{
+                <span class="cov8" title="1">h := w.Header()
+                h.Set("X-Content-Type-Options", "nosniff")
+                h.Set("Referrer-Policy", "no-referrer")
+                next.ServeHTTP(w, r)
+</span>        })
+}
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">package middleware
+
+import "net/http"
+
+// statusRecorder remembers the status code a handler wrote.
+type statusRecorder struct {
+        http.ResponseWriter
+        status int
+}
+
+func (s *statusRecorder) WriteHeader(code int) {
+        <span class="cov8" title="1">if s.status == 0 </span>{
+                <span class="cov8" title="1">s.status = code
+</span>        }
+        <span class="cov8" title="1">s.ResponseWriter.WriteHeader(code)</span>
+}
+
+func (s *statusRecorder) Write(b []byte) (int, error) {
+        <span class="cov8" title="1">if s.status == 0 </span>{
+                <span class="cov8" title="1">s.status = http.StatusOK
+</span>        }
+        <span class="cov8" title="1">return s.ResponseWriter.Write(b)</span>
+}
+
+// Unwrap lets http.ResponseController reach the underlying writer.
+func (s *statusRecorder) Unwrap() http.ResponseWriter {
+        <span class="cov0" title="0">return s.ResponseWriter
+</span>}
+
+// written reports whether the handler has started the response.
+func (s *statusRecorder) written() bool {
+        <span class="cov8" title="1">return s.status != 0
+</span>}
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">// Package problem defines the API's error body: RFC 9457 problem details.
+package problem
+
+import "net/http"
+
+// Details is an RFC 9457 problem details object. Code is an extension
+// member: a stable, machine-readable cause that clients can switch on.
+type Details struct {
+        Type     string `json:"type"`
+        Title    string `json:"title"`
+        Status   int    `json:"status"`
+        Detail   string `json:"detail,omitempty"`
+        Instance string `json:"instance,omitempty"`
+        Code     string `json:"code"`
+}
+
+// New returns problem details of the "about:blank" type, whose title is by
+// definition the HTTP status text; code carries the specific cause.
+func New(status int, code, detail string) Details {
+        <span class="cov8" title="1">return Details{
+                Type:   "about:blank",
+                Title:  http.StatusText(status),
+                Status: status,
+                Detail: detail,
+                Code:   code,
+</span>        }
+}
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">// Package response writes the API's HTTP responses.
+package response
+
+import (
+        "encoding/json"
+        "net/http"
+)
+
+// JSON writes body as a JSON response with the given status.
+func JSON(w http.ResponseWriter, status int, body any) {
+        <span class="cov8" title="1">write(w, status, "application/json", body)
+</span>}
+
+func write(w http.ResponseWriter, status int, contentType string, body any) {
+        <span class="cov8" title="1">w.Header().Set("Content-Type", contentType)
+        w.Header().Set("Cache-Control", "no-store") // responses depend on the request alone
+        w.WriteHeader(status)
+</span>        // The status is already sent; an encoding error here means the client
+        // went away, and there is nothing left to tell it.
+        <span class="cov8" title="1">_ = json.NewEncoder(w).Encode(body)
+</span>}
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package response
+
+import (
+        "net/http"
+
+        "github.com/aserhatsahin/calculator/backend/internal/problem"
+)
+
+// Problem writes p as an application/problem+json response. The instance is
+// set to the request path.
+func Problem(w http.ResponseWriter, r *http.Request, p problem.Details) {
+        <span class="cov8" title="1">p.Instance = r.URL.Path
+        write(w, p.Status, "application/problem+json", p)
+</span>}
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package router
+
+import (
+        "net/http"
+
+        "github.com/aserhatsahin/calculator/backend/internal/problem"
+        "github.com/aserhatsahin/calculator/backend/internal/response"
+)
+
+// allowMethod passes requests with the given method to next and answers any
+// other method with a 405 problem and an Allow header.
+func allowMethod(method string, next http.Handler) http.Handler {
+        <span class="cov8" title="1">return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) </span>{
+                <span class="cov8" title="1">if r.Method != method </span>{
+                        <span class="cov8" title="1">w.Header().Set("Allow", method)
+                        response.Problem(w, r, problem.New(http.StatusMethodNotAllowed, problem.CodeMethodNotAllowed,
+                                r.Method+" is not supported here; use "+method))
+                        return
+</span>                }
+                <span class="cov8" title="1">next.ServeHTTP(w, r)</span>
+        })
+}
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package router
+
+import (
+        "net/http"
+
+        "github.com/aserhatsahin/calculator/backend/internal/problem"
+        "github.com/aserhatsahin/calculator/backend/internal/response"
+)
+
+// notFoundHandler answers requests for paths the API does not have.
+func notFoundHandler() http.Handler {
+        <span class="cov8" title="1">return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) </span>{
+                <span class="cov8" title="1">response.Problem(w, r, problem.New(http.StatusNotFound, problem.CodeNotFound,
+                        "no endpoint matches "+r.URL.Path))
+</span>        })
+}
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">// Package router maps URLs and methods to handlers.
+package router
+
+import "net/http"
+
+// Handlers are the endpoints the router serves.
+type Handlers struct {
+        Health     http.Handler
+        Operations http.Handler
+        Calculate  http.Handler
+        // Static, when set, serves every path outside /api and /healthz (the
+        // frontend). Without it those paths are 404 problems.
+        Static http.Handler
+}
+
+// New returns the API's routes. Unknown API paths get a 404 and wrong
+// methods a 405, both as problem details.
+func New(h Handlers) http.Handler {
+        <span class="cov8" title="1">mux := http.NewServeMux()
+        mux.Handle("/healthz", allowMethod(http.MethodGet, h.Health))
+        mux.Handle("/api/v1/operations", allowMethod(http.MethodGet, h.Operations))
+        mux.Handle("/api/v1/operations/{name}", allowMethod(http.MethodPost, h.Calculate))
+        mux.Handle("/api", notFoundHandler())
+        mux.Handle("/api/", notFoundHandler())
+        if h.Static != nil </span>{
+                <span class="cov8" title="1">mux.Handle("/", h.Static)
+</span>        } else {
+                <span class="cov8" title="1">mux.Handle("/", notFoundHandler())
+</span>        }
+        <span class="cov8" title="1">return mux</span>
+}
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package service
+
+import (
+        "fmt"
+
+        "github.com/shopspring/decimal"
+)
+
+var hundred = decimal.NewFromInt(100)
+
+func add(operands []decimal.Decimal) (decimal.Decimal, error) {
+        <span class="cov8" title="1">return operands[0].Add(operands[1]), nil
+</span>}
+
+func subtract(operands []decimal.Decimal) (decimal.Decimal, error) {
+        <span class="cov8" title="1">return operands[0].Sub(operands[1]), nil
+</span>}
+
+func multiply(operands []decimal.Decimal) (decimal.Decimal, error) {
+        <span class="cov8" title="1">return operands[0].Mul(operands[1]), nil
+</span>}
+
+func divide(operands []decimal.Decimal) (decimal.Decimal, error) {
+        <span class="cov8" title="1">dividend, divisor := operands[0], operands[1]
+        if divisor.IsZero() </span>{
+                <span class="cov8" title="1">return decimal.Zero, fmt.Errorf("%w: cannot divide by zero", ErrDivisionByZero)
+</span>        }
+        // The quotient's magnitude is at least magnitude(dividend) - magnitude(divisor),
+        // so this many decimal places always keeps every significant digit.
+        <span class="cov8" title="1">places := max(SignificantDigits-(magnitude(dividend)-magnitude(divisor))+2, 0)
+        return dividend.DivRound(divisor, places), nil</span>
+}
+
+// percentage returns operands[1] percent of operands[0]: 200, 15 → 30.
+func percentage(operands []decimal.Decimal) (decimal.Decimal, error) {
+        <span class="cov8" title="1">return operands[0].Mul(operands[1]).Div(hundred), nil
+</span>}
+</pre>
+		
+		<pre class="file" id="file27" style="display: none">package service
+
+import (
+        "math/big"
+
+        "github.com/shopspring/decimal"
+)
+
+// bigFloatBits is the working precision of math/big computations, well
+// above the ~113 bits that SignificantDigits needs.
+const bigFloatBits = 256
+
+func toBigFloat(d decimal.Decimal, bits uint) *big.Float {
+        <span class="cov8" title="1">f, _, err := big.ParseFloat(d.String(), 10, bits, big.ToNearestEven)
+        if err != nil </span>{
+                // decimal.String always returns a plain decimal literal.
+                <span class="cov0" title="0">panic("service: decimal to big.Float: " + err.Error())</span>
+        }
+        <span class="cov8" title="1">return f</span>
+}
+
+func fromBigFloat(f *big.Float) decimal.Decimal {
+        <span class="cov8" title="1">d, err := decimal.NewFromString(f.Text('e', SignificantDigits+4))
+        if err != nil </span>{
+                // big.Float.Text with the 'e' format is always parsable.
+                <span class="cov0" title="0">panic("service: big.Float to decimal: " + err.Error())</span>
+        }
+        <span class="cov8" title="1">return d</span>
+}
+</pre>
+		
+		<pre class="file" id="file28" style="display: none">// Package service holds the calculator's business logic: the operations,
+// their precision rules and their errors. It knows nothing about HTTP.
+//
+// Numbers are arbitrary-precision decimals, so 0.1 + 0.2 is exactly 0.3.
+// Results are rounded to SignificantDigits, and operands and results are
+// limited to ±MaxMagnitude.
+package service
+
+import (
+        "fmt"
+        "slices"
+
+        "github.com/shopspring/decimal"
+)
+
+// Calculator runs arithmetic operations. It is stateless and safe for
+// concurrent use.
+type Calculator struct {
+        operations []Operation
+        byName     map[string]Operation
+}
+
+// NewCalculator returns a Calculator that offers the built-in operations.
+func NewCalculator() *Calculator {
+        <span class="cov8" title="1">return newCalculator(builtinOperations())
+</span>}
+
+func newCalculator(operations []Operation) *Calculator {
+        <span class="cov8" title="1">byName := make(map[string]Operation, len(operations))
+        for _, op := range operations </span>{
+                <span class="cov8" title="1">if _, duplicate := byName[op.Name]; duplicate </span>{
+                        <span class="cov8" title="1">panic("service: two operations are named " + op.Name)</span>
+                }
+                <span class="cov8" title="1">byName[op.Name] = op</span>
+        }
+        <span class="cov8" title="1">return &amp;Calculator{operations: operations, byName: byName}</span>
+}
+
+// Operations lists the available operations in display order.
+func (c *Calculator) Operations() []Operation {
+        <span class="cov8" title="1">return slices.Clone(c.operations)
+</span>}
+
+// Calculate runs the named operation on the operands. The returned error
+// wraps one of the errors declared in this package.
+func (c *Calculator) Calculate(name string, operands []decimal.Decimal) (decimal.Decimal, error) {
+        <span class="cov8" title="1">op, ok := c.byName[name]
+        if !ok </span>{
+                <span class="cov8" title="1">return decimal.Zero, fmt.Errorf("%w: %q", ErrUnknownOperation, name)
+</span>        }
+        <span class="cov8" title="1">if len(operands) != op.Arity </span>{
+                <span class="cov8" title="1">return decimal.Zero, fmt.Errorf("%w: %s takes %s, got %d",
+                        ErrOperandCount, op.Name, countOperands(op.Arity), len(operands))
+</span>        }
+
+        <span class="cov8" title="1">operands, err := normalizeOperands(operands)
+        if err != nil </span>{
+                <span class="cov8" title="1">return decimal.Zero, err
+</span>        }
+        <span class="cov8" title="1">result, err := op.apply(operands)
+        if err != nil </span>{
+                <span class="cov8" title="1">return decimal.Zero, err
+</span>        }
+        <span class="cov8" title="1">return normalizeResult(result)</span>
+}
+
+func countOperands(n int) string {
+        <span class="cov8" title="1">if n == 1 </span>{
+                <span class="cov8" title="1">return "1 operand"
+</span>        }
+        <span class="cov8" title="1">return fmt.Sprintf("%d operands", n)</span>
+}
+</pre>
+		
+		<pre class="file" id="file29" style="display: none">package service
+
+// builtinOperations returns the operations the calculator offers, in the
+// order clients should display them.
+func builtinOperations() []Operation {
+        <span class="cov8" title="1">return []Operation{
+                {Name: "add", Symbol: "+", Arity: 2, Description: "Sum of the two operands", apply: add},
+                {Name: "subtract", Symbol: "−", Arity: 2, Description: "First operand minus the second", apply: subtract},
+                {Name: "multiply", Symbol: "×", Arity: 2, Description: "Product of the two operands", apply: multiply},
+                {Name: "divide", Symbol: "÷", Arity: 2, Description: "First operand divided by the second", apply: divide},
+                {Name: "power", Symbol: "^", Arity: 2, Description: "First operand raised to the power of the second", apply: power},
+                {Name: "sqrt", Symbol: "√", Arity: 1, Description: "Square root of the operand", apply: sqrt},
+                {Name: "percentage", Symbol: "%", Arity: 2, Description: "Second operand percent of the first: 200, 15 → 30", apply: percentage},
+</span>        }
+}
+</pre>
+		
+		<pre class="file" id="file30" style="display: none">package service
+
+import (
+        "fmt"
+
+        "github.com/shopspring/decimal"
+)
+
+const (
+        // MaxMagnitudeText is MaxMagnitude written out.
+        MaxMagnitudeText = "1.7976931348623157e308"
+
+        // maxMagnitudeExponent is magnitude(MaxMagnitude).
+        maxMagnitudeExponent = 309
+
+        // underflowMagnitude: values below 1e-308 in magnitude count as zero,
+        // the same floor a float64 client has.
+        underflowMagnitude = -308
+)
+
+// MaxMagnitude bounds operands and results to the float64 range, so every
+// number the service accepts or returns can be read by any JSON client.
+var MaxMagnitude = decimal.RequireFromString(MaxMagnitudeText)
+
+// normalizeOperands rejects operands above MaxMagnitude and turns operands
+// below the underflow floor into zero. It compares magnitudes first, so a
+// value such as 1e100000000 is rejected without being expanded.
+func normalizeOperands(operands []decimal.Decimal) ([]decimal.Decimal, error) {
+        <span class="cov8" title="1">normalized := make([]decimal.Decimal, len(operands))
+        for i, v := range operands </span>{
+                <span class="cov8" title="1">switch m := magnitude(v); </span>{
+                case m &gt; maxMagnitudeExponent || (m == maxMagnitudeExponent &amp;&amp; v.Abs().GreaterThan(MaxMagnitude)):
+                        <span class="cov8" title="1">return nil, fmt.Errorf("%w: operand %d must be between -%s and %s",
+                                ErrOperandOutOfRange, i+1, MaxMagnitudeText, MaxMagnitudeText)</span>
+                case m &lt;= underflowMagnitude:
+                        <span class="cov8" title="1">normalized[i] = decimal.Zero</span>
+                default:
+                        <span class="cov8" title="1">normalized[i] = v</span>
+                }
+        }
+        <span class="cov8" title="1">return normalized, nil</span>
+}
+
+// normalizeResult rounds a result to SignificantDigits, turns values below
+// the underflow floor into zero and rejects values above MaxMagnitude.
+func normalizeResult(result decimal.Decimal) (decimal.Decimal, error) {
+        <span class="cov8" title="1">if magnitude(result) &lt;= underflowMagnitude </span>{
+                <span class="cov8" title="1">return decimal.Zero, nil
+</span>        }
+        <span class="cov8" title="1">result = roundSignificant(result, SignificantDigits)
+        if result.Abs().GreaterThan(MaxMagnitude) </span>{
+                <span class="cov8" title="1">return decimal.Zero, fmt.Errorf("%w: the result is larger than %s", ErrResultOutOfRange, MaxMagnitudeText)
+</span>        }
+        <span class="cov8" title="1">return result, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file31" style="display: none">package service
+
+import (
+        "fmt"
+        "math"
+        "math/big"
+
+        "github.com/shopspring/decimal"
+)
+
+var (
+        one = decimal.NewFromInt(1)
+        two = decimal.NewFromInt(2)
+)
+
+// power returns operands[0] raised to operands[1]. Integer exponents are
+// computed with math/big, so 1.1 ^ 2 is exactly 1.21; fractional exponents
+// go through float64 and keep floatDigits. By convention 0 ^ 0 is 1.
+func power(operands []decimal.Decimal) (decimal.Decimal, error) {
+        <span class="cov8" title="1">base, exponent := operands[0], operands[1]
+</span>
+        <span class="cov8" title="1">switch </span>{
+        case exponent.IsZero():
+                <span class="cov8" title="1">return one, nil</span>
+        case base.IsZero() &amp;&amp; exponent.IsNegative():
+                <span class="cov8" title="1">return decimal.Zero, fmt.Errorf("%w: zero cannot be raised to a negative power", ErrDivisionByZero)</span>
+        case base.IsZero():
+                <span class="cov8" title="1">return decimal.Zero, nil</span>
+        case base.IsNegative() &amp;&amp; !exponent.IsInteger():
+                <span class="cov8" title="1">return decimal.Zero, fmt.Errorf("%w: a negative number cannot be raised to a fractional power", ErrNotRealNumber)</span>
+        case base.Abs().Equal(one):
+                <span class="cov8" title="1">return powerOfOne(base, exponent), nil</span>
+        }
+
+        // Estimate the size of the result first, so that a huge exponent is
+        // rejected without computing a huge number.
+        <span class="cov8" title="1">estimate := exponent.InexactFloat64() * log10Abs(base)
+        if estimate &gt; maxMagnitudeExponent+1 </span>{
+                <span class="cov8" title="1">return decimal.Zero, fmt.Errorf("%w: the result is larger than %s", ErrResultOutOfRange, MaxMagnitudeText)
+</span>        }
+        <span class="cov8" title="1">if estimate &lt; underflowMagnitude-2 </span>{
+                <span class="cov8" title="1">return decimal.Zero, nil
+</span>        }
+
+        <span class="cov8" title="1">if exponent.IsInteger() </span>{
+                <span class="cov8" title="1">return integerPower(base, exponent.BigInt()), nil
+</span>        }
+        <span class="cov8" title="1">return fractionalPower(base, exponent)</span>
+}
+
+// powerOfOne handles a base of 1 or -1, which stays ±1 for any exponent.
+// Handling it apart keeps exponents like 1e300 away from the size estimate.
+func powerOfOne(base, exponent decimal.Decimal) decimal.Decimal {
+        <span class="cov8" title="1">if base.IsNegative() &amp;&amp; !exponent.Mod(two).IsZero() </span>{
+                <span class="cov8" title="1">return base
+</span>        }
+        <span class="cov8" title="1">return one</span>
+}
+
+// integerPower computes base ^ n by repeated squaring. Each squaring can
+// double the relative error, so the working precision grows with the bit
+// length of n to keep the result accurate.
+func integerPower(base decimal.Decimal, n *big.Int) decimal.Decimal {
+        <span class="cov8" title="1">negative := n.Sign() &lt; 0
+        n = new(big.Int).Abs(n)
+        bits := uint(bigFloatBits + n.BitLen())
+</span>
+        <span class="cov8" title="1">result := new(big.Float).SetPrec(bits).SetInt64(1)
+        square := toBigFloat(base, bits)
+        for i := range n.BitLen() </span>{
+                <span class="cov8" title="1">if n.Bit(i) == 1 </span>{
+                        <span class="cov8" title="1">result.Mul(result, square)
+</span>                }
+                <span class="cov8" title="1">if i &lt; n.BitLen()-1 </span>{
+                        <span class="cov8" title="1">square.Mul(square, square)
+</span>                }
+        }
+        <span class="cov8" title="1">if negative </span>{
+                <span class="cov8" title="1">result.Quo(new(big.Float).SetPrec(bits).SetInt64(1), result)
+</span>        }
+        <span class="cov8" title="1">return fromBigFloat(result)</span>
+}
+
+func fractionalPower(base, exponent decimal.Decimal) (decimal.Decimal, error) {
+        <span class="cov8" title="1">result := math.Pow(base.InexactFloat64(), exponent.InexactFloat64())
+        if math.IsInf(result, 0) </span>{
+                <span class="cov0" title="0">return decimal.Zero, fmt.Errorf("%w: the result is larger than %s", ErrResultOutOfRange, MaxMagnitudeText)
+</span>        }
+        <span class="cov8" title="1">return roundSignificant(decimal.NewFromFloat(result), floatDigits), nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file32" style="display: none">package service
+
+import (
+        "math"
+        "math/big"
+        "strconv"
+
+        "github.com/shopspring/decimal"
+)
+
+const (
+        // SignificantDigits is the precision of every result. It matches IEEE 754
+        // decimal128: 1 ÷ 3 stays finite while 0.1 + 0.2 stays exact.
+        SignificantDigits = 34
+
+        // floatDigits is the precision of results computed with float64 (powers
+        // with a fractional exponent): the digits a float64 carries reliably.
+        floatDigits = 15
+)
+
+// magnitude returns m such that 10^(m-1) &lt;= |d| &lt; 10^m, and 0 for zero.
+// It reads only the digit count and the exponent, so it is cheap even for
+// values with huge exponents.
+func magnitude(d decimal.Decimal) int32 {
+        <span class="cov8" title="1">if d.IsZero() </span>{
+                <span class="cov8" title="1">return 0
+</span>        }
+        <span class="cov8" title="1">digits := len(new(big.Int).Abs(d.Coefficient()).String())
+        return int32(digits) + d.Exponent()</span>
+}
+
+// log10Abs approximates log10(|d|) without converting d to float64, so it
+// also works outside the float64 range. d must not be zero.
+func log10Abs(d decimal.Decimal) float64 {
+        <span class="cov8" title="1">digits := new(big.Int).Abs(d.Coefficient()).String()
+        if len(digits) &gt; 17 </span>{
+                <span class="cov0" title="0">digits = digits[:17]
+</span>        }
+        <span class="cov8" title="1">leading, _ := strconv.ParseFloat("0."+digits, 64)
+        return float64(magnitude(d)) + math.Log10(leading)</span>
+}
+
+// roundSignificant rounds d to the given number of significant digits.
+func roundSignificant(d decimal.Decimal, digits int32) decimal.Decimal {
+        <span class="cov8" title="1">if d.IsZero() </span>{
+                <span class="cov8" title="1">return d
+</span>        }
+        <span class="cov8" title="1">return d.Round(digits - magnitude(d))</span>
+}
+</pre>
+		
+		<pre class="file" id="file33" style="display: none">package service
+
+import (
+        "fmt"
+        "math/big"
+
+        "github.com/shopspring/decimal"
+)
+
+// sqrt returns the square root of operands[0], computed with math/big.
+func sqrt(operands []decimal.Decimal) (decimal.Decimal, error) {
+        <span class="cov8" title="1">radicand := operands[0]
+        switch </span>{
+        case radicand.IsNegative():
+                <span class="cov8" title="1">return decimal.Zero, fmt.Errorf("%w: a negative number has no real square root", ErrNotRealNumber)</span>
+        case radicand.IsZero():
+                <span class="cov8" title="1">return decimal.Zero, nil</span>
+        }
+        <span class="cov8" title="1">root := new(big.Float).SetPrec(bigFloatBits).Sqrt(toBigFloat(radicand, bigFloatBits))
+        return fromBigFloat(root), nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file34" style="display: none">package static
+
+import (
+        "net/http"
+        "strings"
+)
+
+// setCacheControl lets browsers keep fingerprinted build assets for a year
+// and makes them revalidate everything else, index.html included, so a new
+// deploy is picked up on the next load.
+func setCacheControl(w http.ResponseWriter, name string) {
+        <span class="cov8" title="1">if strings.HasPrefix(name, "assets/") </span>{
+                <span class="cov8" title="1">w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+                return
+</span>        }
+        <span class="cov8" title="1">w.Header().Set("Cache-Control", "no-cache")</span>
+}
+</pre>
+		
+		<pre class="file" id="file35" style="display: none">// Package static serves the built frontend as a single-page application.
+package static
+
+import (
+        "fmt"
+        "io/fs"
+        "net/http"
+        "path"
+        "strings"
+
+        "github.com/aserhatsahin/calculator/backend/internal/problem"
+        "github.com/aserhatsahin/calculator/backend/internal/response"
+)
+
+// NewSPA serves the files in fsys. Paths without a file extension that match
+// no file get index.html, so client-side routes load the app; a missing file
+// with an extension is a 404 problem. fsys must contain index.html.
+func NewSPA(fsys fs.FS) (http.Handler, error) {
+        <span class="cov8" title="1">if _, err := fs.Stat(fsys, "index.html"); err != nil </span>{
+                <span class="cov8" title="1">return nil, fmt.Errorf("static files: %w", err)
+</span>        }
+        <span class="cov8" title="1">files := http.FileServerFS(fsys)
+</span>
+        <span class="cov8" title="1">return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) </span>{
+                <span class="cov8" title="1">if r.Method != http.MethodGet &amp;&amp; r.Method != http.MethodHead </span>{
+                        <span class="cov8" title="1">w.Header().Set("Allow", "GET, HEAD")
+                        response.Problem(w, r, problem.New(http.StatusMethodNotAllowed, problem.CodeMethodNotAllowed,
+                                r.Method+" is not supported here; use GET or HEAD"))
+                        return
+</span>                }
+
+                <span class="cov8" title="1">name := strings.TrimPrefix(path.Clean("/"+r.URL.Path), "/")
+                if name == "" </span>{
+                        <span class="cov8" title="1">name = "index.html"
+</span>                }
+                <span class="cov8" title="1">info, err := fs.Stat(fsys, name)
+                switch </span>{
+                case err == nil &amp;&amp; !info.IsDir():
+                        <span class="cov8" title="1">setCacheControl(w, name)
+                        files.ServeHTTP(w, r)</span>
+                case path.Ext(name) != "":
+                        <span class="cov8" title="1">response.Problem(w, r, problem.New(http.StatusNotFound, problem.CodeNotFound,
+                                "no file matches "+r.URL.Path))</span>
+                default:
+                        <span class="cov8" title="1">setCacheControl(w, "index.html")
+                        http.ServeFileFS(w, r, fsys, "index.html")</span>
+                }
+        }), nil
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>

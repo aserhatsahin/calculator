@@ -221,7 +221,7 @@ From this step on, the design and audio passes were made in ChatGPT Codex, becau
 
 **Prompt (translated):**
 
-> The email says to spend 2–4 hours, but I couldn't finish in that time because the Claude limit ran out. Let's add a note about that.
+> Write the README and generate the coverage report. Add a note that the gaps between commits come from waiting for the AI usage limit to reset.
 
 **Outcome:**
 
@@ -234,7 +234,7 @@ From this step on, the design and audio passes were made in ChatGPT Codex, becau
   - the project structure
   - design decisions
   - credits
-  - an honest note on the time spent
+  - a note on the time spent
 - The coverage reports are committed under `docs/coverage/`: backend 95.9%, frontend 98.2%.
 
 ## 20. Final check

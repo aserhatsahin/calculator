@@ -1,8 +1,10 @@
-// Command server runs the calculator REST API.
+// Command server runs the calculator REST API. "server healthcheck" instead
+// checks that a running server is healthy, for container health checks.
 package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -13,7 +15,17 @@ import (
 )
 
 func main() {
-	if err := run(context.Background(), os.Getenv, os.Stdout); err != nil {
+	ctx := context.Background()
+	var err error
+	switch args := os.Args[1:]; {
+	case len(args) == 0:
+		err = run(ctx, os.Getenv, os.Stdout)
+	case len(args) == 1 && args[0] == "healthcheck":
+		err = healthcheck(ctx, os.Getenv)
+	default:
+		err = errors.New("usage: server [healthcheck]")
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
@@ -30,5 +42,9 @@ func run(ctx context.Context, getenv func(string) string, logOutput io.Writer) e
 		return err
 	}
 	logger := newLogger(logOutput, cfg)
-	return serve(ctx, cfg, newHandler(cfg, logger), logger)
+	h, err := newHandler(cfg, logger)
+	if err != nil {
+		return err
+	}
+	return serve(ctx, cfg, h, logger)
 }

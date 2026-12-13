@@ -22,6 +22,9 @@ type Config struct {
 	LogLevel slog.Level
 	// ShutdownTimeout bounds the graceful shutdown (SHUTDOWN_TIMEOUT, default 10s).
 	ShutdownTimeout time.Duration
+	// StaticDir is a directory of frontend files to serve next to the API
+	// (STATIC_DIR). Empty means API only.
+	StaticDir string
 }
 
 // Addr is the listen address for the configured port.
@@ -67,6 +70,8 @@ func Load(getenv func(string) string) (Config, error) {
 		}
 		cfg.ShutdownTimeout = timeout
 	}
+
+	cfg.StaticDir = strings.TrimSpace(getenv("STATIC_DIR"))
 
 	if err := errors.Join(errs...); err != nil {
 		return Config{}, fmt.Errorf("invalid configuration:\n%w", err)

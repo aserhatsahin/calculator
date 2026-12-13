@@ -5,20 +5,26 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"maps"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 )
 
-// startServer runs the real application on a free port and returns its
-// address and a channel that receives run's result.
-func startServer(t *testing.T, ctx context.Context) (string, <-chan error) {
+// startServer runs the real application on a free port, with env added to
+// the environment, and returns its address and a channel that receives
+// run's result.
+func startServer(t *testing.T, ctx context.Context, env map[string]string) (string, <-chan error) {
 	t.Helper()
+	vars := map[string]string{"PORT": "0"}
+	maps.Copy(vars, env)
 	logReader, logWriter := io.Pipe()
 	done := make(chan error, 1)
 	go func() {
-		done <- run(ctx, envWith("PORT", "0"), logWriter)
+		done <- run(ctx, envWith(vars), logWriter)
 		logWriter.Close()
 	}()
 
@@ -37,19 +43,14 @@ func startServer(t *testing.T, ctx context.Context) (string, <-chan error) {
 	return "", nil
 }
 
-func envWith(key, value string) func(string) string {
-	return func(k string) string {
-		if k == key {
-			return value
-		}
-		return ""
-	}
+func envWith(vars map[string]string) func(string) string {
+	return func(key string) string { return vars[key] }
 }
 
 func TestServerAnswersAndShutsDownGracefully(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	addr, done := startServer(t, ctx)
+	addr, done := startServer(t, ctx, nil)
 
 	resp, err := http.Post("http://"+addr+"/api/v1/operations/divide", "application/json",
 		strings.NewReader(`{"operands":[1,4]}`))
@@ -80,7 +81,7 @@ func TestServerAnswersAndShutsDownGracefully(t *testing.T) {
 }
 
 func TestRunRejectsInvalidConfiguration(t *testing.T) {
-	err := run(context.Background(), envWith("PORT", "abc"), io.Discard)
+	err := run(context.Background(), envWith(map[string]string{"PORT": "abc"}), io.Discard)
 	if err == nil || !strings.Contains(err.Error(), "PORT") {
 		t.Errorf("run() = %v, want a PORT error", err)
 	}
@@ -89,11 +90,45 @@ func TestRunRejectsInvalidConfiguration(t *testing.T) {
 func TestRunReportsABusyPort(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	addr, _ := startServer(t, ctx)
+	addr, _ := startServer(t, ctx, nil)
 
 	port := addr[strings.LastIndex(addr, ":")+1:]
-	err := run(context.Background(), envWith("PORT", port), io.Discard)
+	err := run(context.Background(), envWith(map[string]string{"PORT": port}), io.Discard)
 	if err == nil || !strings.Contains(err.Error(), "listen") {
 		t.Errorf("run() on a busy port = %v, want a listen error", err)
+	}
+}
+
+func TestRunServesTheFrontendFromStaticDir(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "index.html"), []byte("<title>calc</title>"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	addr, _ := startServer(t, ctx, map[string]string{"STATIC_DIR": dir})
+
+	for path, want := range map[string]string{
+		"/":                  "<title>calc</title>",
+		"/api/v1/nothing":    `"code":"not_found"`,
+		"/api/v1/operations": `"operations"`,
+		"/healthz":           `"status"`,
+	} {
+		resp, err := http.Get("http://" + addr + path)
+		if err != nil {
+			t.Fatalf("GET %s: %v", path, err)
+		}
+		body, _ := io.ReadAll(resp.Body)
+		resp.Body.Close()
+		if !strings.Contains(string(body), want) {
+			t.Errorf("GET %s = %d %s, want %s", path, resp.StatusCode, body, want)
+		}
+	}
+}
+
+func TestRunRejectsAStaticDirWithoutIndex(t *testing.T) {
+	err := run(context.Background(), envWith(map[string]string{"STATIC_DIR": t.TempDir()}), io.Discard)
+	if err == nil || !strings.Contains(err.Error(), "index.html") {
+		t.Errorf("run() = %v, want an index.html error", err)
 	}
 }

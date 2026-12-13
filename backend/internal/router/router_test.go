@@ -82,3 +82,26 @@ func TestWrongMethodsAreNotAllowed(t *testing.T) {
 		}
 	}
 }
+
+func TestStaticServesEverythingOutsideTheAPI(t *testing.T) {
+	h := New(Handlers{
+		Health:     named("health"),
+		Operations: named("operations"),
+		Calculate:  named("calculate"),
+		Static:     named("static"),
+	})
+	for _, path := range []string{"/", "/index.html", "/assets/app.js", "/history"} {
+		if rec := serve(h, http.MethodGet, path); rec.Body.String() != "static:" {
+			t.Errorf("GET %s = %d %q, want the static handler", path, rec.Code, rec.Body)
+		}
+	}
+	for _, path := range []string{"/api", "/api/", "/api/v2/operations", "/api/v1/operations/add/now"} {
+		rec := serve(h, http.MethodGet, path)
+		if rec.Code != http.StatusNotFound || !strings.Contains(rec.Body.String(), `"code":"not_found"`) {
+			t.Errorf("GET %s = %d %s, want a not_found problem", path, rec.Code, rec.Body)
+		}
+	}
+	if rec := serve(h, http.MethodPost, "/healthz"); rec.Code != http.StatusMethodNotAllowed {
+		t.Errorf("POST /healthz = %d, want 405", rec.Code)
+	}
+}

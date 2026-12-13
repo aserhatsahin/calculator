@@ -1,7 +1,8 @@
 .DEFAULT_GOAL := help
 .PHONY: help test coverage \
 	backend-run backend-lint backend-test backend-fuzz backend-coverage \
-	frontend-install frontend-dev frontend-lint frontend-test frontend-build frontend-coverage
+	frontend-install frontend-dev frontend-lint frontend-test frontend-build frontend-coverage \
+	docker-build docker-run docker-up docker-down
 
 COVERAGE_DIR := docs/coverage
 
@@ -63,3 +64,20 @@ frontend-coverage: frontend/node_modules ## Write the frontend coverage report t
 		--coverage.reportsDirectory=../$(COVERAGE_DIR)/frontend \
 		| sed -n '/Coverage report/,$$p' > ../$(COVERAGE_DIR)/frontend.txt
 	@grep 'All files' $(COVERAGE_DIR)/frontend.txt
+
+# Docker (API and UI in one container)
+
+IMAGE := calculator
+HOST_PORT ?= 8080
+
+docker-build: ## Build the full-stack image
+	docker build -t $(IMAGE) .
+
+docker-run: docker-build ## Build, then serve the app on http://localhost:$(HOST_PORT)
+	docker run --rm --read-only -p $(HOST_PORT):8080 $(IMAGE)
+
+docker-up: ## Start the app with Docker Compose in the background
+	HOST_PORT=$(HOST_PORT) docker compose up --build -d
+
+docker-down: ## Stop the Compose app
+	docker compose down

@@ -1,0 +1,42 @@
+/*
+ * Design tokens: every color, font, size and timing the UI uses.
+ * The visual design is decided later; components only read these variables,
+ * so a new design starts here.
+ */
+:root {
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-number: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --color-page: #f4f4f2;
+  --color-surface: #ffffff;
+  --color-text: #1b1b1a;
+  --color-text-muted: #5f5e5a;
+  --color-border: #d9d8d2;
+  --color-key: #ececea;
+  --color-key-pressed: #dcdbd6;
+  --color-operator: #dde6f3;
+  --color-operator-text: #183c6b;
+  --color-equals: #183c6b;
+  --color-equals-text: #ffffff;
+  --color-error: #a3261f;
+  --color-focus: #2f6fd1;
+
+  --radius-surface: 16px;
+  --radius-key: 10px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  --font-size-key: 1.25rem;
+  --font-size-expression: 1rem;
+  --font-size-value: 2.25rem;
+  --font-size-message: 0.875rem;
+
+  --key-height: 56px;
+  --calculator-width: 360px;
+
+  --duration-press: 80ms;
+}

@@ -62,11 +62,22 @@
 
   --key-height: clamp(44px, 6.2vh, 58px);
   --key-press-depth: 4px;
+  --screen-min-height: 6.5rem;
   --tablet-max-width: 440px;
   --page-gutter: 16px;
 
   --duration-press: 60ms;
   --duration-flash: 700ms;
+}
+
+/* Smaller keys and screen so the whole tablet fits a phone screen. */
+@media (max-width: 719px) {
+  :root {
+    --key-height: clamp(40px, 5.6vh, 52px);
+    --font-size-key: 1.45rem;
+    --font-size-value: 2.3rem;
+    --screen-min-height: 5.25rem;
+  }
 }
 
 /* At night only the page around the scene darkens; the tablet stays lit. */

@@ -37,6 +37,9 @@
   --color-crystal-dark: #1d5a17;
   --color-crystal-glow: #eaffc9;
 
+  /* Controls drawn over the sky */
+  --color-control: rgb(16 22 70 / 0.72);
+
   /* Focus: dark on stone, light on the sky */
   --color-focus: #24170d;
   --color-focus-on-dark: #ffe08a;
@@ -64,4 +67,10 @@
 
   --duration-press: 60ms;
   --duration-flash: 700ms;
+}
+
+/* At night only the page around the scene darkens; the tablet stays lit. */
+[data-theme='night'] {
+  --color-page: #0b0f2a;
+  --color-control: rgb(8 11 36 / 0.78);
 }

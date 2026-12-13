@@ -1,0 +1,21 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Go
+backend/bin/
+*.test
+*.out
+coverage.out
+
+# Node
+node_modules/
+frontend/dist/
+frontend/coverage/
+
+# Env
+.env
+.env.*
+!.env.example

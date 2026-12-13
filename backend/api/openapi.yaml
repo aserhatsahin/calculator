@@ -1,0 +1,220 @@
+openapi: 3.1.0
+info:
+  title: Calculator API
+  version: 1.0.0
+  description: |
+    Arithmetic as a REST service.
+
+    Numbers are exact decimals: `0.1 + 0.2` is `0.3`. Every result is rounded
+    to 34 significant digits, and operands and results must lie within
+    ±1.7976931348623157e308 (the float64 range), so any JSON client can read
+    them. Values smaller than 1e-308 in magnitude count as 0.
+
+    Errors are RFC 9457 problem details with a stable `code` member.
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: operations
+  - name: health
+
+paths:
+  /api/v1/operations:
+    get:
+      tags: [operations]
+      operationId: listOperations
+      summary: List the available operations
+      responses:
+        "200":
+          description: The operations, in display order.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [operations]
+                properties:
+                  operations:
+                    type: array
+                    items: { $ref: "#/components/schemas/Operation" }
+              example:
+                operations:
+                  - { name: add, symbol: "+", arity: 2, description: Sum of the two operands }
+                  - { name: sqrt, symbol: "√", arity: 1, description: Square root of the operand }
+        "405": { $ref: "#/components/responses/MethodNotAllowed" }
+
+  /api/v1/operations/{name}:
+    post:
+      tags: [operations]
+      operationId: calculate
+      summary: Run an operation
+      description: |
+        | name | operands | result |
+        |---|---|---|
+        | `add` | a, b | a + b |
+        | `subtract` | a, b | a − b |
+        | `multiply` | a, b | a × b |
+        | `divide` | a, b | a ÷ b |
+        | `power` | a, b | a raised to b (0 ^ 0 = 1) |
+        | `sqrt` | a | √a |
+        | `percentage` | a, b | b percent of a: a × b ÷ 100 |
+
+        Integer powers and square roots are exact to 34 digits; a power with
+        a fractional exponent is computed in floating point and keeps 15.
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [add, subtract, multiply, divide, power, sqrt, percentage]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CalculateRequest" }
+            examples:
+              divide: { value: { operands: [1, 3] } }
+              sqrt: { value: { operands: [81] } }
+      responses:
+        "200":
+          description: The result.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CalculateResponse" }
+              example: { operation: divide, operands: [1, 3], result: 0.3333333333333333333333333333333333 }
+        "400":
+          description: |
+            The request is invalid: `empty_body`, `invalid_json`,
+            `unknown_field`, `missing_operands`, `invalid_operand`,
+            `wrong_operand_count` or `operand_out_of_range`.
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+              example:
+                type: about:blank
+                title: Bad Request
+                status: 400
+                detail: "wrong number of operands: add takes 2 operands, got 1"
+                instance: /api/v1/operations/add
+                code: wrong_operand_count
+        "404":
+          description: There is no operation with this name (`unknown_operation`).
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "405": { $ref: "#/components/responses/MethodNotAllowed" }
+        "413":
+          description: The body is larger than 4 KiB (`body_too_large`).
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "415":
+          description: The Content-Type is not application/json (`unsupported_media_type`).
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "422":
+          description: |
+            The request is valid but the result is undefined:
+            `division_by_zero` (x ÷ 0, 0 ^ -n), `not_a_real_number`
+            (√-4, (-8) ^ 0.5) or `result_out_of_range` (overflow).
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+              example:
+                type: about:blank
+                title: Unprocessable Entity
+                status: 422
+                detail: "division by zero: cannot divide by zero"
+                instance: /api/v1/operations/divide
+                code: division_by_zero
+
+  /healthz:
+    get:
+      tags: [health]
+      operationId: health
+      summary: Liveness check
+      responses:
+        "200":
+          description: The service is up.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { type: string, const: ok }
+        "405": { $ref: "#/components/responses/MethodNotAllowed" }
+
+components:
+  schemas:
+    Operation:
+      type: object
+      required: [name, symbol, arity, description]
+      properties:
+        name: { type: string, examples: [divide] }
+        symbol: { type: string, examples: ["÷"] }
+        arity: { type: integer, minimum: 1, examples: [2] }
+        description: { type: string }
+
+    CalculateRequest:
+      type: object
+      additionalProperties: false
+      required: [operands]
+      properties:
+        operands:
+          type: array
+          description: JSON numbers; strings such as "5" are rejected.
+          items: { type: number }
+
+    CalculateResponse:
+      type: object
+      required: [operation, operands, result]
+      properties:
+        operation: { type: string }
+        operands:
+          type: array
+          items: { type: number }
+        result:
+          type: number
+          description: Written digit for digit, up to 34 significant digits.
+
+    Problem:
+      type: object
+      description: RFC 9457 problem details.
+      required: [type, title, status, code]
+      properties:
+        type: { type: string, const: about:blank }
+        title: { type: string, description: The HTTP status text. }
+        status: { type: integer }
+        detail: { type: string, description: What went wrong, for people. }
+        instance: { type: string, description: The request path. }
+        code:
+          type: string
+          description: Stable machine-readable cause.
+          enum:
+            - unsupported_media_type
+            - empty_body
+            - body_too_large
+            - invalid_json
+            - unknown_field
+            - missing_operands
+            - invalid_operand
+            - wrong_operand_count
+            - operand_out_of_range
+            - unknown_operation
+            - not_found
+            - method_not_allowed
+            - division_by_zero
+            - not_a_real_number
+            - result_out_of_range
+            - internal_error
+
+  responses:
+    MethodNotAllowed:
+      description: The method is not allowed; the Allow header names the right one (`method_not_allowed`).
+      headers:
+        Allow:
+          schema: { type: string }
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }

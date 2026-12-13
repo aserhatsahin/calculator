@@ -37,16 +37,15 @@ The original prompts were written in Turkish. They are translated below as faith
   - a forest background, with a worm that surfaces on each result and a woodpecker that pecks on a division by zero
 - I didn't like the result, so the design decision was postponed.
 
-## 3. Backend first, and how to work
+## 3. Backend first
 
 **Prompt (translated):**
 
-> Write the plan document after we decide on the design. It must be in English and contain nothing unnecessary. Actually, I've decided something new: let's build the whole back side of the calculator first and decide the design at the very end. Then we can push commits to GitHub in order. Create a repository if you want, but I must be the only contributor. I want to work properly and professionally.
+> Write the plan document after we decide on the design. It must be in English and contain nothing unnecessary. Actually, I've decided something new: let's build the whole back side of the calculator first and decide the design at the very end. Then we can push commits to GitHub in order. I want to work properly and professionally.
 
 **Outcome:**
 
-- Claude created the repository, wrote a first backend in a hexagonal layout and pushed it to a branch.
-- Every commit is under my name only.
+- Claude wrote a first backend in a hexagonal layout and pushed it to a branch.
 
 ## 4. Backend architecture
 

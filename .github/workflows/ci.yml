@@ -77,3 +77,60 @@ jobs:
 
       - name: Test with coverage
         run: npm run test:coverage
+
+  docker:
+    name: Docker image and end-to-end tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: docker build -t calculator .
+
+      - name: Start
+        run: docker run -d --name calculator --read-only -p 8080:8080 calculator
+
+      - name: Wait until healthy
+        run: |
+          for _ in $(seq 1 30); do
+            status="$(docker inspect -f '{{.State.Health.Status}}' calculator)"
+            [ "$status" = healthy ] && exit 0
+            sleep 2
+          done
+          docker logs calculator
+          exit 1
+
+      - name: Smoke-test the API and the UI
+        run: |
+          set -eu
+          curl -fsS localhost:8080/healthz | grep -q '"status":"ok"'
+          curl -fsS -X POST localhost:8080/api/v1/operations/add \
+            -H 'Content-Type: application/json' -d '{"operands":[0.1,0.2]}' | grep -q '"result":0.3'
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/api/v1/nope)" = 404
+          curl -fsS localhost:8080/ | grep -qi '<!doctype html>'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: End-to-end tests against the container
+        working-directory: frontend
+        env:
+          E2E_BASE_URL: http://localhost:8080
+        run: |
+          npm ci
+          npx playwright test
+
+      - name: Upload the Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
+          retention-days: 7
+
+      - name: Logs
+        if: always()
+        run: docker logs calculator

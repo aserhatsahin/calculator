@@ -2,5 +2,6 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-2) clamp(6px, 2vw, var(--space-2));
-  padding-bottom: var(--key-press-depth);
+  padding-right: calc(var(--key-press-depth) + 2px);
+  padding-bottom: calc(var(--key-press-depth) + 2px);
 }

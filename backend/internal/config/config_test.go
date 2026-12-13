@@ -18,7 +18,7 @@ func TestLoadDefaults(t *testing.T) {
 		t.Fatalf("Load() error = %v", err)
 	}
 	if cfg.Port != 8080 || cfg.Addr() != ":8080" || cfg.LogLevel != slog.LevelInfo ||
-		cfg.ShutdownTimeout != 10*time.Second || len(cfg.AllowedOrigins) != 0 {
+		cfg.ShutdownTimeout != 10*time.Second || len(cfg.AllowedOrigins) != 0 || cfg.StaticDir != "" {
 		t.Errorf("defaults = %+v", cfg)
 	}
 }
@@ -29,11 +29,13 @@ func TestLoadReadsEveryVariable(t *testing.T) {
 		"CORS_ALLOWED_ORIGINS": " https://calc.example , http://localhost:5173,,",
 		"LOG_LEVEL":            "debug",
 		"SHUTDOWN_TIMEOUT":     "3s",
+		"STATIC_DIR":           "/app/public",
 	}))
 	if err != nil {
 		t.Fatalf("Load() error = %v", err)
 	}
-	if cfg.Port != 9090 || cfg.LogLevel != slog.LevelDebug || cfg.ShutdownTimeout != 3*time.Second {
+	if cfg.Port != 9090 || cfg.LogLevel != slog.LevelDebug || cfg.ShutdownTimeout != 3*time.Second ||
+		cfg.StaticDir != "/app/public" {
 		t.Errorf("cfg = %+v", cfg)
 	}
 	if want := []string{"https://calc.example", "http://localhost:5173"}; !slices.Equal(cfg.AllowedOrigins, want) {

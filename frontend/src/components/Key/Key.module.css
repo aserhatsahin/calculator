@@ -7,6 +7,9 @@
   --groove: color-mix(in srgb, var(--edge) 74%, var(--face));
   --grain: color-mix(in srgb, var(--edge) 40%, transparent);
   --label-shadow: rgb(255 255 255 / 0.42);
+  /* The key is a block seen from above and to the left: its right and
+     bottom sides show, darker than the face, and shrink when pressed. */
+  --side: color-mix(in srgb, var(--edge) 82%, black);
   --depth: var(--key-press-depth);
 
   position: relative;
@@ -26,7 +29,12 @@
   box-shadow:
     inset 0 1px 0 var(--face-light),
     inset 0 -2px 0 var(--edge),
-    0 var(--depth) 0 var(--edge);
+    calc(var(--depth) * 0.25) calc(var(--depth) * 0.25) 0 var(--side),
+    calc(var(--depth) * 0.5) calc(var(--depth) * 0.5) 0 var(--side),
+    calc(var(--depth) * 0.75) calc(var(--depth) * 0.75) 0 var(--side),
+    var(--depth) var(--depth) 0 var(--side),
+    calc(var(--depth) + 1px) calc(var(--depth) + 1px) 0 var(--color-ink),
+    calc(var(--depth) + 2px) calc(var(--depth) + 3px) 5px rgb(0 0 0 / 0.22);
   font-family: var(--font-display);
   font-size: var(--font-size-key);
   font-weight: 700;
@@ -52,10 +60,10 @@
   content: '';
 }
 
-/* Pressed: the key sinks onto its edge. */
+/* Pressed: the key slides down onto its sides. */
 .key:active {
   --depth: 1px;
-  transform: translateY(calc(var(--key-press-depth) - 1px));
+  transform: translate(calc(var(--key-press-depth) - 1px), calc(var(--key-press-depth) - 1px));
 }
 
 .key:focus-visible {

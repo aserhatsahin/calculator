@@ -1,0 +1,42 @@
+/* The round pill button shared by the controls drawn over the sky. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 4px 14px;
+  border: 2px solid var(--color-title);
+  border-radius: 999px;
+  background: var(--color-control);
+  color: var(--color-title);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 3px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* On narrow screens the icon takes less space and the label remains accessible. */
+@media (max-width: 719px) {
+  .toggle {
+    padding: 4px 12px;
+  }
+
+  .text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

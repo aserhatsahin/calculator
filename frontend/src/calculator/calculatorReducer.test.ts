@@ -26,6 +26,7 @@ const add: KeyAction = { type: 'operator', operator: 'add' };
 const multiply: KeyAction = { type: 'operator', operator: 'multiply' };
 const divide: KeyAction = { type: 'operator', operator: 'divide' };
 const equals: KeyAction = { type: 'equals' };
+const backspace: KeyAction = { type: 'backspace' };
 
 /** Answers the pending calculation as the server would. */
 function answer(state: CalculatorState, result: string): CalculatorState {
@@ -95,6 +96,66 @@ describe('binary operations', () => {
   it('replaces the operator when another one is pressed straight after', () => {
     const state = press(...type('8'), add, divide);
     expect(state).toMatchObject({ left: '8', operator: 'divide', pending: null });
+  });
+
+  it('lets the user edit the first operand after erasing the operator', () => {
+    const state = press(...type('-12.'), add, backspace);
+    expect(state).toMatchObject({
+      input: '-12.',
+      entry: 'typing',
+      left: null,
+      operator: null,
+      pending: null,
+    });
+    expect(pressFrom(state, ...type('5'), divide, ...type('2'), equals).pending?.operands).toEqual([
+      '-12.5',
+      '2',
+    ]);
+  });
+
+  it('edits the second operand once entry has started', () => {
+    const state = press(...type('12'), add, ...type('34'), backspace, equals);
+    expect(state.pending).toMatchObject({ operation: 'add', operands: ['12', '3'] });
+  });
+
+  it.each(['3', '0', '-3'])('waits for a new operand after deleting %s', (right) => {
+    const waiting = press(...type('12'), add, ...type(right), backspace);
+    expect(waiting).toMatchObject({
+      input: '12',
+      entry: 'operator',
+      left: '12',
+      operator: 'add',
+      pending: null,
+    });
+    expect(pressFrom(waiting, ...type('4'), equals).pending?.operands).toEqual(['12', '4']);
+    expect(pressFrom(waiting, backspace, ...type('5'))).toMatchObject({
+      input: '125',
+      entry: 'typing',
+      left: null,
+      operator: null,
+    });
+  });
+
+  it('erases a chained operator and keeps the intermediate result', () => {
+    const state = answer(press(...type('2'), add, ...type('3'), multiply), '5');
+    expect(pressFrom(state, backspace, ...type('6'))).toMatchObject({
+      input: '56',
+      left: null,
+      operator: null,
+    });
+  });
+
+  it('keeps the precision of a result that cannot be edited with the digit keys', () => {
+    const state = answer(
+      press(...type('1'), divide, ...type('3'), multiply),
+      '0.33333333333333333',
+    );
+    expect(pressFrom(state, backspace)).toMatchObject({
+      input: '0.33333333333333333',
+      entry: 'result',
+      left: null,
+      operator: null,
+    });
   });
 
   it('uses the left operand twice when equals follows an operator', () => {

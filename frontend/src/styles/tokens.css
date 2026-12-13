@@ -1,28 +1,45 @@
 /*
  * Design tokens: every color, font, size and timing the UI uses.
- * The visual design is decided later; components only read these variables,
- * so a new design starts here.
+ * The look is a retro fantasy paperback: a cobalt sky, carved limestone,
+ * indigo ink and vermilion accents. Components only read these variables.
  */
 :root {
-  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-number: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-display: 'Alegreya', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Alegreya Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --color-page: #f4f4f2;
-  --color-surface: #ffffff;
-  --color-text: #1b1b1a;
-  --color-text-muted: #5f5e5a;
-  --color-border: #d9d8d2;
-  --color-key: #ececea;
-  --color-key-pressed: #dcdbd6;
-  --color-operator: #dde6f3;
-  --color-operator-text: #183c6b;
-  --color-equals: #183c6b;
-  --color-equals-text: #ffffff;
+  /* Page and scene */
+  --color-page: #141b4d;
+  --color-title: #f6e7c4;
+  --color-ink: #24170d;
+  --color-paper: #f6e7c4;
+
+  /* Tablet keys */
+  --color-key: #f3dcaa;
+  --color-key-edge: #b48b51;
+  --color-key-text: #24170d;
+  --color-operator: #1f2557;
+  --color-operator-edge: #0b0f30;
+  --color-operator-text: #f6e7c4;
+  --color-accent: #cf3a1c;
+  --color-accent-edge: #84200c;
+  --color-accent-text: #fff4e0;
+
+  /* Display */
+  --color-screen: #1b2150;
+  --color-screen-text: #f6e7c4;
+  --color-screen-muted: #c8bc9c;
+  --color-message: #f8eccd;
   --color-error: #a3261f;
-  --color-focus: #2f6fd1;
 
-  --radius-surface: 16px;
+  /* Controls drawn over the sky */
+  --color-control: rgb(16 22 70 / 0.72);
+
+  /* Focus: dark on stone, light on the sky */
+  --color-focus: #24170d;
+  --color-focus-on-dark: #ffe08a;
+
   --radius-key: 10px;
+  --radius-screen: 14px;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -30,13 +47,34 @@
   --space-4: 16px;
   --space-6: 24px;
 
-  --font-size-key: 1.25rem;
-  --font-size-expression: 1rem;
-  --font-size-value: 2.25rem;
-  --font-size-message: 0.875rem;
+  --font-size-key: 1.6rem;
+  --font-size-key-small: 1.25rem;
+  --font-size-expression: 1.35rem;
+  --font-size-value: 2.75rem;
+  --font-size-message: 1.05rem;
+  --font-size-title: 2.4rem;
 
-  --key-height: 56px;
-  --calculator-width: 360px;
+  --key-height: clamp(44px, 6.2vh, 58px);
+  --key-press-depth: 4px;
+  --screen-min-height: 6.5rem;
+  --tablet-max-width: 440px;
+  --page-gutter: 16px;
 
-  --duration-press: 80ms;
+  --duration-press: 60ms;
+}
+
+/* Smaller keys and screen so the whole tablet fits a phone screen. */
+@media (max-width: 719px) {
+  :root {
+    --key-height: clamp(40px, 5.6vh, 52px);
+    --font-size-key: 1.45rem;
+    --font-size-value: 2.3rem;
+    --screen-min-height: 5.25rem;
+  }
+}
+
+/* The night scene has a darker page and header controls. */
+[data-theme='night'] {
+  --color-page: #0b0f2a;
+  --color-control: rgb(8 11 36 / 0.78);
 }

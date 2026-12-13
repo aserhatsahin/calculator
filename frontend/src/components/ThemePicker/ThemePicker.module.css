@@ -1,0 +1,50 @@
+.picker {
+  display: inline-flex;
+  margin: 0;
+  padding: 3px;
+  border: 2px solid var(--color-title);
+  border-radius: 999px;
+  background: var(--color-control);
+}
+
+/* The legend names the group for screen readers only. */
+.legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.option {
+  position: relative;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.text {
+  display: block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: var(--color-title);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.input:checked + .text {
+  background: var(--color-title);
+  color: var(--color-operator);
+}
+
+.input:focus-visible + .text {
+  outline: 3px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}

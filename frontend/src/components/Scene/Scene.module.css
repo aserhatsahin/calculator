@@ -1,0 +1,48 @@
+/*
+ * The image and the SVG overlay crop the same way (cover, anchored at the
+ * left), so the overlay's 1672 × 941 coordinates land on the picture.
+ */
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landscape,
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.landscape {
+  object-fit: cover;
+  object-position: 0% 50%;
+}
+
+.scene[data-theme='night'] .clouds image {
+  filter: grayscale(1) sepia(0.34) hue-rotate(174deg) saturate(1.55) brightness(0.74);
+}
+
+/* Alternate direction at each end of the drift to keep the loop continuous. */
+.wideCloud {
+  --drift-distance: 110px;
+  animation: drift 46s ease-in-out -15s infinite alternate;
+}
+
+.cloudWisp {
+  --drift-distance: 84px;
+  animation: drift 28s ease-in-out -36s infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    translate: var(--drift-distance) 0;
+  }
+}
+
+.scene[data-paused='true'] .clouds image {
+  animation-play-state: paused;
+}

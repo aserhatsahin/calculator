@@ -10,6 +10,7 @@ import {
   appendDecimalPoint,
   appendDigit,
   deleteLastCharacter,
+  isEditableInput,
   toggleSign,
   toOperand,
 } from './inputRules';
@@ -74,6 +75,13 @@ function handleKey(state: CalculatorState, action: Exclude<KeyAction, { type: 'c
     case 'toggleSign':
       return { ...state, input: toggleSign(state.input) };
     case 'backspace':
+      if (state.entry === 'operator') {
+        const entry: CalculatorState['entry'] = isEditableInput(state.input) ? 'typing' : 'result';
+        return { ...state, entry, left: null, operator: null, lastCalculation: null };
+      }
+      if (typing && state.left !== null && /^-?\d$/.test(state.input)) {
+        return { ...state, input: state.left, entry: 'operator' as const };
+      }
       return typing ? { ...state, input: deleteLastCharacter(state.input) } : state;
     case 'operator':
       if (state.left !== null && state.operator !== null && state.entry !== 'operator') {

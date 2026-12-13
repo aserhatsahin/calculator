@@ -7,7 +7,7 @@ import { actionForKey } from '../calculator/keyboardMap';
  * Ctrl, Alt or Meta are left to the browser, and Enter on a focused button
  * presses that button instead of "=".
  */
-export function useKeyboard(onAction: (action: KeyAction) => void): void {
+export function useKeyboard(onAction: (action: KeyAction) => void, onKeySound?: () => void): void {
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.ctrlKey || event.altKey || event.metaKey) {
@@ -22,11 +22,14 @@ export function useKeyboard(onAction: (action: KeyAction) => void): void {
       }
       event.preventDefault();
       onAction(action);
+      if (!event.repeat) {
+        onKeySound?.();
+      }
     }
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [onAction]);
+  }, [onAction, onKeySound]);
 }

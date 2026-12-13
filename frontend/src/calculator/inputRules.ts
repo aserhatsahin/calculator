@@ -7,6 +7,11 @@ function digitCount(input: string): number {
   return input.replace(/[-.]/g, '').length;
 }
 
+/** Whether a displayed value can be edited using the ordinary digit keys. */
+export function isEditableInput(input: string): boolean {
+  return /^-?\d+(?:\.\d*)?$/.test(input) && digitCount(input) <= MAX_INPUT_DIGITS;
+}
+
 /** Appends a digit, replacing a lone zero and stopping at MAX_INPUT_DIGITS. */
 export function appendDigit(input: string, digit: string): string {
   if (!/^\d$/.test(digit)) {

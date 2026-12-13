@@ -1,34 +1,57 @@
 .key {
+  --face: var(--color-key);
+  --edge: var(--color-key-edge);
+  --text: var(--color-key-text);
+
   min-height: var(--key-height);
-  border: 0;
+  border: 2px solid var(--color-ink);
   border-radius: var(--radius-key);
-  background: var(--color-key);
-  color: var(--color-text);
+  background: var(--face);
+  color: var(--text);
+  box-shadow: 0 var(--key-press-depth) 0 var(--edge);
+  font-family: var(--font-display);
   font-size: var(--font-size-key);
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform var(--duration-press) ease-out;
+  user-select: none;
+  transition:
+    transform var(--duration-press) ease-out,
+    box-shadow var(--duration-press) ease-out;
 }
 
+/* Pressed: the key sinks onto its edge. */
 .key:active {
-  transform: scale(0.96);
-  background: var(--color-key-pressed);
+  transform: translateY(calc(var(--key-press-depth) - 1px));
+  box-shadow: 0 1px 0 var(--edge);
 }
 
 .key:focus-visible {
   outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-.key[data-variant='operator'],
 .key[data-variant='function'] {
-  background: var(--color-operator);
-  color: var(--color-operator-text);
+  font-size: var(--font-size-key-small);
 }
 
+.key[data-variant='operator'] {
+  --face: var(--color-operator);
+  --edge: var(--color-operator-edge);
+  --text: var(--color-operator-text);
+}
+
+.key[data-variant='clear'],
 .key[data-variant='equals'] {
-  background: var(--color-equals);
-  color: var(--color-equals-text);
+  --face: var(--color-accent);
+  --edge: var(--color-accent-edge);
+  --text: var(--color-accent-text);
+}
+
+.key[data-variant='clear'] {
+  font-size: var(--font-size-key-small);
 }
 
 .key[data-span='wide'] {

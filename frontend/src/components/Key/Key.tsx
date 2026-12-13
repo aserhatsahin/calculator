@@ -1,6 +1,6 @@
 import styles from './Key.module.css';
 
-export type KeyVariant = 'digit' | 'operator' | 'function' | 'equals';
+export type KeyVariant = 'digit' | 'function' | 'operator' | 'clear' | 'equals';
 export type KeySpan = 'wide' | 'tall';
 
 export interface KeyProps {

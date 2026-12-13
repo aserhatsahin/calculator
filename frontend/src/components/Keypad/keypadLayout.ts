@@ -19,52 +19,40 @@ function digit(value: string, span?: KeySpan): KeyDefinition {
   };
 }
 
+function operator(
+  label: string,
+  ariaLabel: string,
+  op: Extract<KeyAction, { type: 'operator' }>['operator'],
+): KeyDefinition {
+  return { label, ariaLabel, variant: 'operator', action: { type: 'operator', operator: op } };
+}
+
 /** The keys in reading order: a four-column grid, row by row. */
 export const KEYPAD_LAYOUT: readonly KeyDefinition[] = [
-  { label: 'AC', ariaLabel: 'Clear', variant: 'function', action: { type: 'clear' } },
+  { label: 'AC', ariaLabel: 'Clear', variant: 'clear', action: { type: 'clear' } },
   { label: '⌫', ariaLabel: 'Delete', variant: 'function', action: { type: 'backspace' } },
-  { label: '%', ariaLabel: 'Percent', variant: 'function', action: { type: 'percent' } },
-  {
-    label: '÷',
-    ariaLabel: 'Divide',
-    variant: 'operator',
-    action: { type: 'operator', operator: 'divide' },
-  },
+  { label: '±', ariaLabel: 'Change sign', variant: 'function', action: { type: 'toggleSign' } },
+  operator('÷', 'Divide', 'divide'),
 
-  { label: '√', ariaLabel: 'Square root', variant: 'function', action: { type: 'squareRoot' } },
   {
     label: 'xʸ',
     ariaLabel: 'Power',
-    variant: 'operator',
+    variant: 'function',
     action: { type: 'operator', operator: 'power' },
   },
-  { label: '±', ariaLabel: 'Change sign', variant: 'function', action: { type: 'toggleSign' } },
-  {
-    label: '×',
-    ariaLabel: 'Multiply',
-    variant: 'operator',
-    action: { type: 'operator', operator: 'multiply' },
-  },
+  { label: '√', ariaLabel: 'Square root', variant: 'function', action: { type: 'squareRoot' } },
+  { label: '%', ariaLabel: 'Percent', variant: 'function', action: { type: 'percent' } },
+  operator('×', 'Multiply', 'multiply'),
 
   digit('7'),
   digit('8'),
   digit('9'),
-  {
-    label: '−',
-    ariaLabel: 'Subtract',
-    variant: 'operator',
-    action: { type: 'operator', operator: 'subtract' },
-  },
+  operator('−', 'Subtract', 'subtract'),
 
   digit('4'),
   digit('5'),
   digit('6'),
-  {
-    label: '+',
-    ariaLabel: 'Add',
-    variant: 'operator',
-    action: { type: 'operator', operator: 'add' },
-  },
+  operator('+', 'Add', 'add'),
 
   digit('1'),
   digit('2'),

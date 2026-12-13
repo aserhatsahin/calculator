@@ -112,46 +112,45 @@ The original prompts were written in Turkish. They are translated to English bel
 
 **Prompt (translated):**
 
-> I'm going to have GPT design something nice. Can you write me a prompt to give it?
+> We can completely change the visuals later, right? I'm going to work out the design with GPT.
 
 **Outcome:**
 
-- The AI wrote a prompt asking ChatGPT for three distinct design concepts. Each concept had to cover:
-  - design tokens and typography
-  - desktop and mobile layouts
-  - every display state, including loading and errors
-  - motion with a reduced-motion fallback
-- It also ruled out generic looks (purple gradients, glassmorphism, clones of phone calculators) and required WCAG AA contrast and free fonts.
-- I chose a retro fantasy paperback concept. ChatGPT generated the reference image, the day and night landscapes, the walking mage frames, the clouds and the tablet frame.
+- I found a design online that matched the look I wanted: a retro fantasy paperback style, with a cobalt sky, engraved clouds, scarlet poppies, a winding path and a medieval stone gate.
+- I developed it into a concept with ChatGPT.
+- ChatGPT then generated the illustrations: the reference image, the day and night landscapes, the walking mage frames and the carved limestone tablet frame.
 
 ## 10. Design pass: limestone tablet in a valley
 
 **Prompt (design brief written with ChatGPT, condensed):**
 
-> Restyle the existing calculator without changing its logic, API integration or keyboard behaviour. Make it a carved limestone tablet with cream, indigo and vermilion keys, a crisp pressed state and a visible focus ring. Put the valley scene on the left on desktop and above the calculator on mobile. A mage walks along the path, and clouds drift in the sky. Default to an Auto theme from the local time (day 06:00–18:59), with manual Day and Night. One Pause motion control stops the scene, and reduced motion starts it still.
+> Restyle the existing calculator without changing its logic, API integration or keyboard behaviour. Make it a carved limestone tablet with cream, indigo and vermilion keys, a crisp pressed state and a visible focus ring. Add a small green crystal to the display that lights up on each result. Put the valley scene on the left on desktop and above the calculator on mobile. A mage walks along the path, and clouds drift in the sky. Default to an Auto theme from the local time (day 06:00–18:59), with manual Day and Night. One Pause motion control stops the scene, and reduced motion starts it still.
 
 **Outcome:**
 
-- The images were converted to WebP (1.4 MB in total instead of 15 MB), and the Alegreya fonts are self-hosted.
-- The tablet is a nine-slice border image, so it scales with the content.
-- The scene, the theme switcher and the Pause motion control were added. The layout works on desktop and mobile.
-- The result was verified in the browser against the real backend, and all tests still passed.
+- **Assets:** the images were converted to WebP (1.4 MB in total instead of 15 MB), and the Alegreya fonts are self-hosted.
+- **Tablet:** a nine-slice border image, so it scales with the content.
+- **Scene and controls:** the scene, the crystal, the theme switcher and the Pause motion control were added.
+- **Layout:** works on desktop and mobile.
+- **Verification:** checked in the browser against the real backend; all tests still passed.
 
-## 11. Scene and audio refinement (Codex)
+## 11. Clear-sky scene and keypad sound (Codex)
+
+From this step on, the design and audio passes were made in ChatGPT Codex, because Claude Code's usage limit had been reached. Section 17 covers how Claude reviewed them afterwards.
 
 **Prompt (translated):**
 
-> Continue from where Claude left off. Use the supplied clear-sky backgrounds and transparent cloud artwork. Remove the animated vegetation overlays, preserve the mage's route, and respect Pause Motion and reduced-motion preferences. Add a quiet, optional keypad sound while preserving the calculation logic, API integration, and keypad behavior.
+> Use the new clear-sky backgrounds and the transparent cloud artwork, keep the mage's route, and respect Pause Motion and reduced-motion preferences. Add a quiet, optional keypad sound without changing the calculation logic, API integration or keypad behaviour.
 
-**Outcome:** Clear-sky landscapes, two engraved clouds that drift at different speeds with a blue-gray tint at night, and an optional keypad sound.
+**Outcome:** clear-sky landscapes, two engraved clouds that drift at different speeds with a blue-gray tint at night, and an optional keypad sound.
 
 ## 12. Animated rosette (Codex)
 
 **Prompt (translated):**
 
-> Remove the green stone from the display. Generate a small brass rosette for the center of the carved flower above the calculator. Let it rotate slowly, then briefly grow, glow, and spin faster when `=` returns a successful result.
+> Replace the green crystal in the display with a small brass rosette at the center of the carved flower above the calculator. Let it rotate slowly, then briefly grow, glow, and spin faster when `=` returns a successful result.
 
-**Outcome:** The rosette was generated with OpenAI image generation, using the tablet artwork as a style reference, and animated in CSS.
+**Outcome:** the rosette was generated with OpenAI image generation, using the tablet artwork as a style reference, and animated in CSS.
 
 ## 13. Day and night keys (Codex)
 
@@ -251,4 +250,4 @@ The original prompts were written in Turkish. They are translated to English bel
 
 ---
 
-_Only prompts that shaped the project are listed. Routine Git and tooling replies, and design ideas that were tried and dropped, are omitted._
+_Only prompts that shaped the project are listed. Routine Git and tooling replies, and ideas that were tried and dropped, are omitted._

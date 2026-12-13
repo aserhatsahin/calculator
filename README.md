@@ -7,6 +7,34 @@ A full-stack calculator. A Go REST microservice does the arithmetic. A React + T
 - Errors are RFC 9457 problem details, each with a stable `code`.
 - Works with the mouse, the keyboard and screen readers, on desktop and mobile.
 
+![The calculator on a desktop screen, by day](docs/screenshots/desktop-day.jpg)
+
+| Night, after `200 + 15 %`                                     | Mobile                                                          | Mobile, an error                                                                       |
+| ------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| ![Night scene showing 30](docs/screenshots/desktop-night.jpg) | ![Mobile layout showing 1,024](docs/screenshots/mobile-day.jpg) | ![Mobile layout showing a division-by-zero message](docs/screenshots/mobile-error.jpg) |
+
+**Contents:** [Requirements](#requirements) · [Quick start](#quick-start-docker) · [Running locally](#running-locally) · [API](#api) · [Tests and coverage](#tests-and-coverage) · [Project structure](#project-structure) · [Design decisions](#design-decisions-and-assumptions) · [Credits](#assets-and-credits) · [Time spent](#time-spent) · [Prompts](PROMPTS.md)
+
+## Requirements
+
+How each part of the assignment is met:
+
+| Requirement                              | Where                                                                                                                                   |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Add, subtract, multiply, divide          | `POST /api/v1/operations/{add,subtract,multiply,divide}`; keypad and keyboard                                                           |
+| Optional: power, square root, percentage | `power`, `sqrt`, `percentage` endpoints; `xʸ`, `√` and `%` keys                                                                         |
+| Intuitive UI for input and results       | Keypad with an expression line and a result line; keyboard shortcuts                                                                    |
+| Input validation and error handling (UI) | Input rules (one decimal point, digit limit, no leading zeros); each API error code becomes a short message; offline and timeout states |
+| Responsive design                        | Side-by-side layout on desktop, stacked on phones; checked by the end-to-end tests on a phone viewport                                  |
+| REST endpoints for the operations        | [API](#api), described in [`openapi.yaml`](backend/api/openapi.yaml)                                                                    |
+| Backend validation and edge cases        | Strict JSON decoding; division by zero, negative square roots and overflow return 422 problems                                          |
+| JSON results                             | Results as JSON; errors as RFC 9457 `application/problem+json`                                                                          |
+| Clean, idiomatic code                    | Layered Go service with one responsibility per file; React with pure logic separated from components                                    |
+| Unit tests for both layers               | `go test` and Vitest, plus Playwright end-to-end tests ([Tests and coverage](#tests-and-coverage))                                      |
+| Coverage report                          | [`docs/coverage`](docs/coverage)                                                                                                        |
+| Documentation                            | This README and [`PROMPTS.md`](PROMPTS.md)                                                                                              |
+| Optional: full-stack Dockerfile          | [`Dockerfile`](Dockerfile) and [`compose.yaml`](compose.yaml): one container for the UI and the API                                     |
+
 ## Quick start (Docker)
 
 ```bash
@@ -25,14 +53,24 @@ The image is about 25 MB: a distroless base that runs as a non-root user. Its `H
 
 ## Running locally
 
-Requirements: Go 1.24+, Node 22.13+ (see `frontend/.nvmrc`) and make.
+Requirements: Go 1.24+, Node 22.13+ (see `frontend/.nvmrc`) and make. The end-to-end tests also need Google Chrome.
 
 ```bash
-make backend-run    # API on http://localhost:8080
-make frontend-dev   # UI on http://localhost:5173
+git clone https://github.com/aserhatsahin/calculator.git
+cd calculator
 ```
 
-Run each command in its own terminal. `make frontend-dev` installs the npm dependencies the first time. The Vite dev server proxies `/api` and `/healthz` to `:8080`, so the browser sees a single origin and CORS is not needed. If the API runs somewhere else, set `API_PROXY_TARGET=http://host:port`. Run `make` with no target to list every target.
+Then start the API and the UI, each in its own terminal:
+
+```bash
+make backend-run
+```
+
+```bash
+make frontend-dev
+```
+
+The API listens on http://localhost:8080 and the UI on http://localhost:5173. `make frontend-dev` installs the npm dependencies the first time. The Vite dev server proxies `/api` and `/healthz` to `:8080`, so the browser sees a single origin and CORS is not needed. If the API runs somewhere else, set `API_PROXY_TARGET=http://host:port`. Run `make` with no target to list every target.
 
 ### Configuration
 
@@ -105,16 +143,29 @@ Every response carries an `X-Request-ID` header, and the same ID appears in the 
 ## Tests and coverage
 
 ```bash
-make test       # lint, format check, type-check and tests for both layers
+make test       # lint, format check, type-check and unit tests for both layers
+make e2e        # end-to-end tests in Chrome against the real API and UI
 make coverage   # write both coverage reports to docs/coverage
 ```
 
 - Backend: table-driven unit tests for every package, HTTP tests through the real router and middleware, an end-to-end test of the server process, and a fuzz test of the calculator service (`make backend-fuzz`). Tests run with `-race`.
 - Frontend: Vitest and Testing Library. MSW stands in for the API, so the HTTP client, the error handling and the full keypad flows are tested against real `fetch` calls.
+- End to end: Playwright drives Chrome against the real Go API and the UI, at desktop and phone sizes. The tests cover:
+  - every operation and the pocket-calculator flows
+  - keyboard input
+  - the error messages, including a server that cannot be reached
+  - the REST API's JSON answers and problem codes
+  - layout, the day and night themes, and reduced motion
+
+  `make e2e` starts both servers by itself. To test a running deployment instead, set `E2E_BASE_URL`, for example `E2E_BASE_URL=http://localhost:8080 make e2e`.
 
 The committed reports are in [`docs/coverage`](docs/coverage): `backend.txt` and `backend.html`, and `frontend.txt` and `frontend/index.html`. At the time of writing, statement coverage is 95.9% for the backend and 98.2% for the frontend.
 
-CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every pull request. It has three jobs: backend (format, vet, race tests, a short fuzz run), frontend (format, lint, type-check, build, tests with coverage), and Docker (build the image, wait for the health check, smoke-test the API and the UI).
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every pull request. It has three jobs:
+
+- **Backend:** format, vet, race tests and a short fuzz run.
+- **Frontend:** format, lint, type-check, build, and tests with coverage.
+- **Docker:** builds the image, waits for the health check, smoke-tests the API and the UI, and runs the end-to-end tests against the container.
 
 ## Project structure
 
@@ -132,6 +183,7 @@ backend/
     response/          JSON and problem writers
     middleware/        request ID, access log, panic recovery, security headers, CORS
     static/            serves the built frontend (single-page app fallback)
+frontend/e2e/           Playwright end-to-end tests
 frontend/src/
   api/                 HTTP client, response parsing, API errors
   calculator/          pure logic: reducer, input rules, display and number formatting
@@ -142,6 +194,7 @@ frontend/src/
 Dockerfile             Node build → Go build → distroless runtime
 compose.yaml, Makefile
 docs/coverage/         coverage reports
+docs/screenshots/      screenshots used in this README
 ```
 
 ## Design decisions and assumptions

@@ -16,11 +16,13 @@ describe('Scene', () => {
     expect(container.querySelector('img')?.getAttribute('src')).toContain('landscape-night');
   });
 
-  it('draws the mage, the clouds and the flowers', () => {
+  it('draws the mage and both supplied clouds', () => {
     render(<Scene theme="day" paused />);
     expect(screen.getByTestId('mage')).toBeInTheDocument();
-    expect(screen.getByTestId('clouds')).toBeInTheDocument();
-    expect(screen.getByTestId('flowers')).toBeInTheDocument();
+    const clouds = screen.getByTestId('clouds').querySelectorAll('image');
+    expect(clouds).toHaveLength(2);
+    expect(clouds[0]?.getAttribute('href')).toContain('cloud-wide');
+    expect(clouds[1]?.getAttribute('href')).toContain('cloud-wisp');
   });
 
   it('marks itself paused for the CSS animations', () => {

@@ -3,24 +3,10 @@
  * left), so the overlay's 1672 × 941 coordinates land on the picture.
  */
 .scene {
-  --wisp-fill: #f3e5c3;
-  --wisp-ink: #1d2c78;
-  --petal: #d8361d;
-  --petal-ink: #3a0c05;
-  --blade: #3f8a26;
-  --blade-ink: #12300a;
-
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-}
-
-.scene[data-theme='night'] {
-  --wisp-fill: #7d8bb3;
-  --wisp-ink: #1b2148;
-  --petal: #b3311d;
-  --blade: #2d5a26;
 }
 
 .landscape,
@@ -36,89 +22,27 @@
   object-position: 0% 50%;
 }
 
-/* Clouds */
-
-.wispFill {
-  fill: var(--wisp-fill);
-  stroke: var(--wisp-ink);
-  stroke-width: 2;
+.scene[data-theme='night'] .clouds image {
+  filter: grayscale(1) sepia(0.34) hue-rotate(174deg) saturate(1.55) brightness(0.74);
 }
 
-.wispLines {
-  fill: none;
-  stroke: var(--wisp-ink);
-  stroke-width: 1.4;
-  stroke-linecap: round;
+/* Alternate direction at each end of the drift to keep the loop continuous. */
+.wideCloud {
+  --drift-distance: 110px;
+  animation: drift 46s ease-in-out -15s infinite alternate;
 }
 
-.wispSlow,
-.wispSlower {
-  animation: drift 46s ease-in-out infinite alternate;
-}
-
-.wispSlower {
-  animation-duration: 64s;
-  animation-delay: -20s;
+.cloudWisp {
+  --drift-distance: 84px;
+  animation: drift 28s ease-in-out -36s infinite alternate;
 }
 
 @keyframes drift {
   to {
-    translate: 60px 0;
+    translate: var(--drift-distance) 0;
   }
 }
 
-/* Flowers */
-
-.sway {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: sway 5s ease-in-out infinite alternate;
-}
-
-g:nth-child(2) > .sway {
-  animation-duration: 6.5s;
-  animation-delay: -2s;
-}
-
-g:nth-child(3) > .sway {
-  animation-duration: 5.8s;
-  animation-delay: -4s;
-}
-
-@keyframes sway {
-  from {
-    rotate: -3deg;
-  }
-  to {
-    rotate: 3deg;
-  }
-}
-
-.blade {
-  fill: var(--blade);
-  stroke: var(--blade-ink);
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-.stem {
-  fill: none;
-  stroke: var(--blade-ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.petal {
-  fill: var(--petal);
-  stroke: var(--petal-ink);
-  stroke-width: 1.6;
-}
-
-.poppyHeart {
-  fill: #16110c;
-}
-
-/* One switch stops everything that moves. */
-.scene[data-paused='true'] * {
+.scene[data-paused='true'] .clouds image {
   animation-play-state: paused;
 }

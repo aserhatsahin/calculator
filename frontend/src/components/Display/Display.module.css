@@ -1,0 +1,43 @@
+.display {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-key);
+  background: var(--color-surface);
+  min-height: 7.5rem;
+  overflow: hidden;
+}
+
+.expression {
+  margin: 0;
+  min-height: 1.5em;
+  color: var(--color-text-muted);
+  font-family: var(--font-number);
+  font-size: var(--font-size-expression);
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+
+.value {
+  font-family: var(--font-number);
+  font-size: calc(var(--font-size-value) * min(1, 14 / var(--value-length)));
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  margin: 0;
+  color: var(--color-error);
+  font-size: var(--font-size-key);
+  line-height: 1.6;
+}
+
+.status {
+  margin: 0;
+  min-height: 1.25em;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-message);
+}

@@ -1,0 +1,40 @@
+.key {
+  min-height: var(--key-height);
+  border: 0;
+  border-radius: var(--radius-key);
+  background: var(--color-key);
+  color: var(--color-text);
+  font-size: var(--font-size-key);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--duration-press) ease-out;
+}
+
+.key:active {
+  transform: scale(0.96);
+  background: var(--color-key-pressed);
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.key[data-variant='operator'],
+.key[data-variant='function'] {
+  background: var(--color-operator);
+  color: var(--color-operator-text);
+}
+
+.key[data-variant='equals'] {
+  background: var(--color-equals);
+  color: var(--color-equals-text);
+}
+
+.key[data-span='wide'] {
+  grid-column: span 2;
+}
+
+.key[data-span='tall'] {
+  grid-row: span 2;
+}

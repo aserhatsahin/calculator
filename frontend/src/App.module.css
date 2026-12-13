@@ -1,0 +1,15 @@
+.app {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+/* The heading names the page for screen readers; the calculator speaks for itself. */
+.title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

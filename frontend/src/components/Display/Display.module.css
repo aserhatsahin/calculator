@@ -48,10 +48,12 @@
   text-overflow: ellipsis;
 }
 
-/* Space kept free for the crystal at the right edge of the screen. */
+/* Space kept free for the ornament at the right edge of the screen. */
 .ornament {
+  display: grid;
+  place-items: center;
   width: 2.5rem;
-  height: 3.5rem;
+  min-height: 3.5rem;
 }
 
 .message {

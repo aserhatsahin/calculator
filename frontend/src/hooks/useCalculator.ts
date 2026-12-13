@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer } from 'react';
+import { useEffect, useMemo, useReducer, useState } from 'react';
 import { ApiError, isAbortError } from '../api/apiError';
 import type { CalculatorApi } from '../api/calculatorApi';
 import { calculatorReducer, initialState } from '../calculator/calculatorReducer';
@@ -12,6 +12,8 @@ export interface Calculator {
   display: DisplayModel;
   /** Sends a key press to the calculator. Stable across renders. */
   press: (action: KeyAction) => void;
+  /** How many calculations have succeeded, for presentation cues. */
+  successCount: number;
 }
 
 /**
@@ -21,6 +23,7 @@ export interface Calculator {
  */
 export function useCalculator(api: CalculatorApi): Calculator {
   const [state, dispatch] = useReducer(calculatorReducer, initialState);
+  const [successCount, setSuccessCount] = useState(0);
   const { pending } = state;
 
   useEffect(() => {
@@ -30,7 +33,11 @@ export function useCalculator(api: CalculatorApi): Calculator {
     const controller = new AbortController();
     api.calculate(pending.operation, pending.operands, controller.signal).then(
       (result) => {
+        if (controller.signal.aborted) {
+          return; // replaced or cleared while the answer was on its way
+        }
         dispatch({ type: 'calculationSucceeded', id: pending.id, result });
+        setSuccessCount((count) => count + 1);
       },
       (error: unknown) => {
         if (isAbortError(error)) {
@@ -46,5 +53,5 @@ export function useCalculator(api: CalculatorApi): Calculator {
   }, [api, pending]);
 
   const display = useMemo(() => toDisplayModel(state), [state]);
-  return { display, press: dispatch };
+  return { display, press: dispatch, successCount };
 }
